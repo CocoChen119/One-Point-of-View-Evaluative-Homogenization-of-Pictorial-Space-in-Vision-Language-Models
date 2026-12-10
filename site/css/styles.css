@@ -593,6 +593,10 @@ a.meta-chip:hover {
   line-height: 1.5;
 }
 
+.method-follow {
+  margin-top: 0.85rem;
+}
+
 .bibtex {
   margin: 1.25rem 0 0;
   padding: 1.15rem 1.2rem;
@@ -693,18 +697,63 @@ a.meta-chip:hover {
   max-width: 22ch;
 }
 
-.finding-body {
-  margin-top: 1.25rem;
-  max-width: 40rem;
+.finding-lead {
+  margin-top: 0.35rem;
+  max-width: 38rem;
+  color: rgba(243, 238, 230, 0.68);
+}
+
+.finding-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  max-width: 44rem;
+  counter-reset: finding;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.finding-list > li {
+  counter-increment: finding;
+  display: grid;
+  grid-template-columns: 1.6rem 1fr;
+  gap: 0.35rem 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(247, 242, 234, 0.14);
+}
+
+.finding-list > li::before {
+  content: counter(finding, decimal-leading-zero);
+  font-family: var(--display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cinnabar);
+  padding-top: 0.2rem;
+}
+
+.finding-label {
+  grid-column: 2;
+  margin: 0;
+  font-family: var(--display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f7f2ea;
+}
+
+.finding-list > li > p:last-child {
+  grid-column: 2;
+  margin: 0.2rem 0 0;
   color: rgba(243, 238, 230, 0.72);
+  font-size: 0.95rem;
+  line-height: 1.55;
 }
 
-.finding-body p {
-  margin: 0 0 1rem;
-}
-
-.finding-body p:last-child {
-  margin-bottom: 0;
+.finding-list em {
+  font-style: italic;
+  color: rgba(247, 242, 234, 0.9);
 }
 
 /* ---------- browse (salon wall) ---------- */

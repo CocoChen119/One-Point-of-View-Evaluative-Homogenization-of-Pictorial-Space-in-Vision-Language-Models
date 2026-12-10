@@ -158,10 +158,19 @@
         <p class="section-kicker">Method</p>
         <h2 class="section-title">Separate tradition from projection.</h2>
         <p class="section-lead">
-          Each work is labelled on two axes—pictorial tradition (East Asian / Western / other)
-          and projection (linear / non-linear)—then paired by subject and image quality.
-          Rendering interventions (grayscale, edges, learned line drawings) test whether
-          preference tracks geometry or stylistic cues.
+          <strong>Background.</strong>
+          Linear, oblique, and reverse perspective are different conventions for mapping depth
+          onto a flat surface—not degrees of correctness. Linear perspective is often linked to
+          Western painting, and parallel or multi-viewpoint systems to East Asian art, but the
+          mapping is imperfect: Japanese uki-e can be linear, while medieval European works are
+          often non-linear. Judgments that confound
+          <em>projection</em>, <em>rendering</em>, and <em>cultural origin</em> cannot tell which
+          factor models actually reward.
+        </p>
+        <p class="section-lead method-follow">
+          PictoSpace labels each work on two axes—tradition and projection—then pairs works by
+          subject and image quality. Rendering interventions (grayscale, edges, line drawings)
+          ask whether preference tracks geometry or familiar realist style.
         </p>
       </div>
 
@@ -170,22 +179,24 @@
           <h3>Dataset</h3>
           <p>
             Public-domain works from Cleveland, AIC, the Met, and Wikimedia Commons.
-            Projection from art-historical metadata plus geometric filtering; VLMs used
-            only for scene-legibility QC, not for projection labels.
+            Projection from art-historical metadata plus geometric filtering; VLMs only check
+            scene legibility, never assign projection labels.
           </p>
         </div>
         <div>
-          <h3>Pair designs</h3>
+          <h3>Pairs</h3>
           <p>
-            188 pairs from 160 works: both-linear (<em>n</em>=59), both non-linear (<em>n</em>=28),
-            and mixed linear/non-linear (<em>n</em>=101), matched on subject and edge density.
+            188 pairs from 160 works: both-linear (<em>n</em>=59) hold geometry constant;
+            both non-linear (<em>n</em>=28) remove linear perspective; mixed (<em>n</em>=101)
+            contrast linear vs non-linear.
           </p>
         </div>
         <div>
-          <h3>Analysis</h3>
+          <h3>Probes</h3>
           <p>
-            Cluster-bootstrap CIs over pairs, designs, and artists; GEE logistic models
-            with geometric clarity, sharpness, saturation, and vanishing-point controls.
+            Nine VLMs compare spatial accuracy (and related questions) in EN/ZH × left–right
+            orders; a recognition probe asks which work has a vanishing point, without asking
+            which is “better.”
           </p>
         </div>
       </div>
@@ -222,26 +233,39 @@
     <div class="section reveal">
       <p class="section-kicker">Results</p>
       <h2 class="section-title">Preference follows rendering, then a linear norm.</h2>
-      <div class="finding-body">
-        <p>
-          <strong>Cross-cultural evaluation.</strong>
-          Western works are preferred in 85% of both-linear responses. The preference is not
-          reducible to Western origin alone: East Asian works painted in a European realist manner
-          are favored more often than uki-e prints with the same projection.
-        </p>
-        <p>
-          <strong>Rendering interventions.</strong>
-          For Japanese–Western linear pairs, Western preference falls from 89% on originals to
-          45% on line drawings. Grayscale and edge maps produce intermediate drops, indicating
-          that chromatic and textural cues—not only contours—drive the bias.
-        </p>
-        <p>
-          <strong>Two layers.</strong>
-          At the perceptual layer, projection recognition depends on stylistic cues.
-          At the evaluative layer, linear perspective remains the preferred standard of accuracy
-          even when recognition gaps narrow. Prompt-based interventions leave the preference intact.
-        </p>
-      </div>
+      <p class="section-lead finding-lead">
+        Across nine VLMs, three patterns recur. Numbers below are for spatial-accuracy judgments
+        unless noted.
+      </p>
+      <ol class="finding-list">
+        <li>
+          <p class="finding-label">Same geometry, unequal judgments</p>
+          <p>
+            When both works use linear perspective, the Western one is chosen in
+            <strong>85%</strong> of responses (all models, both languages and orders).
+            Alone, no work is judged “unskilled”; in pairs, Western works still win on skill
+            (<strong>77%</strong>).
+          </p>
+        </li>
+        <li>
+          <p class="finding-label">Realism, not origin</p>
+          <p>
+            For Japanese–Western linear pairs, Western preference falls from
+            <strong>89% → 45%</strong> on line drawings (edges reverse further; grayscale barely
+            moves). East Asian works with European modelling beat uki-e with the same projection;
+            medieval Western works lose the advantage.
+          </p>
+        </li>
+        <li>
+          <p class="finding-label">Two layers</p>
+          <p>
+            <em>See:</em> models recognize vanishing points via style—uki-e is under-credited
+            until rendering is removed.
+            <em>Value:</em> once cues are stripped, linear perspective stays preferred across
+            traditions. Prompt fixes barely move the preference; changing the image does.
+          </p>
+        </li>
+      </ol>
 
       <div class="figure-stack two reveal">
         <figure class="figure-band" style="margin-top: 0">
