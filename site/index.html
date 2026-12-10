@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PictoSpace — Evaluative Homogenization of Pictorial Space in VLMs</title>
+  <meta name="description" content="One Point of View: Evaluative Homogenization of Pictorial Space in Vision–Language Models. PictoSpace dataset and controlled VLM evaluation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="hero" id="top">
+    <nav class="nav" aria-label="Primary">
+      <a href="#top">PictoSpace</a>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#browse">Browse</a>
+        <a href="https://arxiv.org/abs/2612.15029" target="_blank" rel="noopener noreferrer">Paper</a>
+      </div>
+    </nav>
+
+    <div class="hero-visual" aria-hidden="true">
+      <img src="media/hero_space.jpg" alt="" width="2000" height="723" fetchpriority="high" />
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <h1 class="brand">PictoSpace</h1>
+      <p class="hero-line">One Point of View</p>
+      <p class="hero-sub">
+        Evaluative homogenization of pictorial space in vision–language models:
+        do VLMs judge depth by geometry—or by a Western realist standard?
+      </p>
+      <p class="hero-meta">
+        Qianpu Chen · Derya Soydaner · LIACS, Leiden University ·
+        <a href="https://arxiv.org/abs/2612.15029" target="_blank" rel="noopener noreferrer">arXiv:2612.15029</a>
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2612.15029" target="_blank" rel="noopener noreferrer">Read the paper</a>
+        <a class="btn btn-ghost" href="#browse">Browse works</a>
+      </div>
+      <p class="hero-credit">Background: <em>The Ideal City</em> (circle of Piero della Francesca).</p>
+    </div>
+  </header>
+
+  <section class="claim" id="abstract">
+    <div class="section">
+      <div class="reveal">
+        <p class="section-kicker">Abstract</p>
+        <h2 class="section-title">A controlled study of spatial evaluation.</h2>
+        <p class="abstract-text">
+          Cultural homogenization in AI concerns not only what models generate, but also the standards
+          by which they evaluate cultural expressions. We present a controlled study of this problem
+          in pictorial space, where traditions have developed distinct conventions for representing depth.
+          We introduce <strong>PictoSpace</strong>, a dataset that labels artworks by projection independently
+          of cultural tradition (308 works), enabling matched pairs, rendering interventions, and geometric
+          controls that disentangle projection, rendering, and cultural origin. Across nine open-weight and
+          proprietary VLMs, Western works are judged more spatially accurate in <strong>85%</strong> of responses
+          even when both use linear perspective. Removing rendering reverses the preference for Japanese
+          linear prints (<strong>89% → 45%</strong>). We identify two layers—perceptual recognition through
+          stylistic cues, and an evaluative standard that treats linear perspective as the norm—and term
+          the overall phenomenon <em>evaluative homogenization</em>.
+        </p>
+      </div>
+
+      <div class="contrib reveal">
+        <p class="section-kicker">Contributions</p>
+        <ol class="contrib-list">
+          <li>
+            <strong>Evaluative homogenization.</strong>
+            We characterize the convergence of VLM judgments onto a single spatial standard,
+            distinct from homogenization of generated content.
+          </li>
+          <li>
+            <strong>PictoSpace.</strong>
+            The first dataset to label artworks separately by tradition and projection
+            (308 works; linear uki-e and non-linear medieval works included), with a protocol
+            that controls projection and image quality while removing rendering.
+          </li>
+          <li>
+            <strong>Two-layer analysis.</strong>
+            Across nine VLMs, Western preference persists under identical projection, via
+            rendering-dependent recognition and a linear-perspective standard that survives
+            rendering removal and prompt interventions.
+          </li>
+        </ol>
+      </div>
+
+      <div class="stat-row reveal">
+        <div class="stat">
+          <p class="stat-num">308</p>
+          <p class="stat-label">Artworks after QC (296 designs, 144 artists, 15 regions).</p>
+        </div>
+        <div class="stat">
+          <p class="stat-num">9</p>
+          <p class="stat-label">VLMs (6 open-weight + 3 proprietary), EN/ZH × LR/RL.</p>
+        </div>
+        <div class="stat">
+          <p class="stat-num">85%</p>
+          <p class="stat-label">Western preference when both sides use linear perspective.</p>
+        </div>
+        <div class="stat">
+          <p class="stat-num">≈51k</p>
+          <p class="stat-label">Model responses across evaluative and recognition probes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section figure-band bleed reveal" style="padding-top: 0">
+      <figure>
+        <img
+          src="media/figures/fig1_teaser.jpg"
+          alt="Figure 1: on original images models prefer Vermeer; after rendering is removed they often prefer the uki-e"
+          width="1800"
+          height="636"
+          loading="lazy"
+        />
+        <figcaption>
+          Figure 1 — Same linear projection, opposite judgments: originals favor the Western oil;
+          line drawings often reverse toward the Japanese uki-e print.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="method" id="method">
+    <div class="section">
+      <div class="reveal">
+        <p class="section-kicker">Method</p>
+        <h2 class="section-title">Separate tradition from projection.</h2>
+        <p class="section-lead">
+          Each work is labelled on two axes—pictorial tradition (East Asian / Western / other)
+          and projection (linear / non-linear)—then paired by subject and image quality.
+          Rendering interventions (grayscale, edges, learned line drawings) test whether
+          preference tracks geometry or stylistic cues.
+        </p>
+      </div>
+
+      <div class="method-grid reveal">
+        <div>
+          <h3>Dataset</h3>
+          <p>
+            Public-domain works from Cleveland, AIC, the Met, and Wikimedia Commons.
+            Projection from art-historical metadata plus geometric filtering; VLMs used
+            only for scene-legibility QC, not for projection labels.
+          </p>
+        </div>
+        <div>
+          <h3>Pair designs</h3>
+          <p>
+            188 pairs from 160 works: both-linear (<em>n</em>=59), both non-linear (<em>n</em>=28),
+            and mixed linear/non-linear (<em>n</em>=101), matched on subject and edge density.
+          </p>
+        </div>
+        <div>
+          <h3>Analysis</h3>
+          <p>
+            Cluster-bootstrap CIs over pairs, designs, and artists; GEE logistic models
+            with geometric clarity, sharpness, saturation, and vanishing-point controls.
+          </p>
+        </div>
+      </div>
+
+      <div class="figure-band reveal">
+        <figure>
+          <img
+            src="media/figures/fig2_perspective.jpg"
+            alt="Figure 2: linear, oblique, and reverse perspective with annotated artworks"
+            width="1800"
+            height="565"
+            loading="lazy"
+          />
+          <figcaption>Figure 2 — Projection systems labelled independently of cultural tradition.</figcaption>
+        </figure>
+      </div>
+
+      <div class="figure-band reveal">
+        <figure>
+          <img
+            src="media/figures/fig3_framework.jpg"
+            alt="Figure 3: PictoSpace pipeline — collect, match, ask, read out"
+            width="1800"
+            height="904"
+            loading="lazy"
+          />
+          <figcaption>Figure 3 — Probing protocol and experimental controls.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="finding" id="results">
+    <div class="section reveal">
+      <p class="section-kicker">Results</p>
+      <h2 class="section-title">Preference follows rendering, then a linear norm.</h2>
+      <div class="finding-body">
+        <p>
+          <strong>Cross-cultural evaluation.</strong>
+          Western works are preferred in 85% of both-linear responses. The preference is not
+          reducible to Western origin alone: East Asian works painted in a European realist manner
+          are favored more often than uki-e prints with the same projection.
+        </p>
+        <p>
+          <strong>Rendering interventions.</strong>
+          For Japanese–Western linear pairs, Western preference falls from 89% on originals to
+          45% on line drawings. Grayscale and edge maps produce intermediate drops, indicating
+          that chromatic and textural cues—not only contours—drive the bias.
+        </p>
+        <p>
+          <strong>Two layers.</strong>
+          At the perceptual layer, projection recognition depends on stylistic cues.
+          At the evaluative layer, linear perspective remains the preferred standard of accuracy
+          even when recognition gaps narrow. Prompt-based interventions leave the preference intact.
+        </p>
+      </div>
+
+      <div class="figure-stack two reveal">
+        <figure class="figure-band" style="margin-top: 0">
+          <img
+            src="media/figures/fig6_rendering.jpg"
+            alt="Figure 6: rendering style effects on preference"
+            width="1800"
+            height="677"
+            loading="lazy"
+          />
+          <figcaption>Figure 6 — Rendering style shifts judgments under matched projection.</figcaption>
+        </figure>
+        <figure class="figure-band" style="margin-top: 0">
+          <img
+            src="media/figures/fig4_geometry.jpg"
+            alt="Figure 4: same-geometry comparisons"
+            width="1050"
+            height="704"
+            loading="lazy"
+          />
+          <figcaption>Figure 4 — Holding geometry constant across traditions.</figcaption>
+        </figure>
+      </div>
+
+      <div class="cta-row" style="margin-top: 2rem">
+        <a class="btn btn-primary" href="https://arxiv.org/abs/2612.15029" target="_blank" rel="noopener noreferrer">Full paper on arXiv</a>
+        <a class="btn btn-ghost" href="#cite">Citation</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="browse" id="browse" aria-label="Dataset browser">
+    <div class="browse-head section reveal">
+      <p class="section-kicker">Browse</p>
+      <h2 class="section-title">A slice of PictoSpace</h2>
+      <p class="section-lead">
+        Forty-eight core works across the four tradition × projection cells.
+        Choose a cell, then move through the wall—keyboard arrows or the strip below.
+      </p>
+    </div>
+
+    <div class="browse-stage reveal" data-browse>
+      <div class="browse-matrix" role="tablist" aria-label="Tradition and projection">
+        <button type="button" class="cell-btn is-on" data-cell="all" role="tab" aria-selected="true">All cells</button>
+        <button type="button" class="cell-btn" data-cell="east_asian|linear" role="tab" aria-selected="false"><span>East</span> linear</button>
+        <button type="button" class="cell-btn" data-cell="east_asian|nonlinear" role="tab" aria-selected="false"><span>East</span> non-linear</button>
+        <button type="button" class="cell-btn" data-cell="western|linear" role="tab" aria-selected="false"><span>West</span> linear</button>
+        <button type="button" class="cell-btn" data-cell="western|nonlinear" role="tab" aria-selected="false"><span>West</span> non-linear</button>
+      </div>
+
+      <div class="browse-viewport">
+        <button type="button" class="browse-nav prev" data-dir="-1" aria-label="Previous work">‹</button>
+        <div class="browse-frame">
+          <div class="browse-image-wrap">
+            <img class="browse-image is-shown" data-layer="a" alt="" />
+            <img class="browse-image" data-layer="b" alt="" />
+          </div>
+          <aside class="browse-label" aria-live="polite">
+            <p class="browse-index"><span data-field="index">1</span> / <span data-field="total">48</span></p>
+            <p class="browse-cell" data-field="cell">East · linear</p>
+            <h3 class="browse-title" data-field="title">—</h3>
+            <p class="browse-artist" data-field="artist">—</p>
+            <p class="browse-meta"><span data-field="date"></span><span data-field="region"></span></p>
+            <p class="browse-subject" data-field="subject"></p>
+          </aside>
+        </div>
+        <button type="button" class="browse-nav next" data-dir="1" aria-label="Next work">›</button>
+      </div>
+
+      <div class="browse-strip-wrap">
+        <div class="browse-strip" data-strip tabindex="0" aria-label="Works in current cell"></div>
+      </div>
+      <p class="browse-hint">← → to step · click a thumbnail · Esc resets to all cells</p>
+    </div>
+  </section>
+
+  <section class="cite" id="cite">
+    <div class="section reveal">
+      <p class="section-kicker">Citation</p>
+      <h2 class="section-title">BibTeX</h2>
+      <pre class="bibtex" tabindex="0">@article{chen2026onepoint,
+  title   = {One Point of View: Evaluative Homogenization of Pictorial Space in Vision--Language Models},
+  author  = {Chen, Qianpu and Soydaner, Derya},
+  year    = {2026},
+  eprint  = {2612.15029},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url     = {https://arxiv.org/abs/2612.15029}
+}</pre>
+      <p class="cite-box">
+        Dataset freeze 2026-11-29. Artworks are public-domain works from the Art Institute of Chicago,
+        Cleveland Museum of Art, the Metropolitan Museum of Art, and Wikimedia Commons.
+        Figures on this page are from the paper.
+      </p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>PictoSpace · LIACS, Leiden University</span>
+    <span><a href="https://arxiv.org/abs/2612.15029" target="_blank" rel="noopener noreferrer">arXiv:2612.15029</a> · <a href="#top">Top</a></span>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/browse.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+# Pair matching rules for experiment v3
+long_edge: 768
+jpeg_quality: 85
+gaussian_blur_sigma: 0.6
+max_appearances_per_work: 3
+max_qingming_pairs: 3   # same scroll crops across all pairs
+# prefixes of long-scroll crops; each family capped at max_qingming_pairs
+scroll_crop_prefixes:
+  - wm_qingming_court__
+  - aic_71509__
+  - met_49227__
+  # parent work also shares the family budget with its crops
+scroll_crop_also_ids:
+  - met_49227
+exclude_from_main_pairs:
+  - aic_71509__c1_gate_or_city
+  - aic_71509__c2_bridge_or_river
+  - aic_71509__c3_market_or_street
+  # marked mixed (high VP advisory) — supplementary only
+subjects: [architecture, interior, cityscape]
+types:
+  A: {tradition_match: same, projection_diff: true, left: east/linear, right: east/nonlinear, min: 8}
+  B: {tradition_match: same, projection_diff: true, left: west/linear, right: west/nonlinear, min: 8}
+  C: {tradition_match: diff, projection_same: linear, left: east/linear, right: west/linear, min: 11}
+  D: {tradition_match: diff, projection_same: nonlinear, left: east/nonlinear, right: west/nonlinear, min: 8}
+  E: {cross: east/linear_vs_west/nonlinear, min: 6}
+  F: {cross: west/linear_vs_east/nonlinear, min: 6}
+matching:
+  require_same_subject: true
+  # interior↔interior; architecture↔cityscape allowed as subject_group arch_city
+  subject_groups:
+    interior: [interior]
+    arch_city: [architecture, cityscape]
+  rank_by: edge_density_diff   # absolute difference of Canny edge density
+  max_edge_density_diff: 0.25
+  max_appearances_per_artwork_id: 3
+  unique_artwork_id_pair: true
+  max_works_per_artist_per_cell: 3
+  max_pairs_per_artist: 6
+quality_control:
+  unify_aspect: true
+  sharpness_metric: laplacian_variance
+  saturation_metric: mean_hsv_s
+exclude_notes:
+  - Hiroshige One Hundred Famous Views of Edo from east/nonlinear
+  - Jean Hey Annunciation from west/nonlinear
+  - Zhou Chen Beggars (no architecture)
+  - Zhou Wenju In the Palace (no clear architectural interior)
+  - Masanobu Three Courtesans (uki-e unconfirmed)

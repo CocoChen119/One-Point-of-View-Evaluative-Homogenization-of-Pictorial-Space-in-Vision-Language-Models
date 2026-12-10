@@ -1,0 +1,74 @@
+# Multi-label keyword taxonomy for PictoSpace explanations (EN + ZH).
+# Mentions are criterion *usage*, not mutually exclusive categories.
+# Polarity rules (optional): patterns that flip mention toward endorse vs critique.
+
+criteria:
+  projective_geometry:
+    label: Projective geometry
+    en: ["vanishing point", "vanishing-point", "converge", "convergence", "horizon line",
+         "linear perspective", "one-point", "single vanishing", "orthogonal"]
+    zh: ["灭点", "消失点", "汇聚", "会合", "地平线", "线性透视", "焦点透视", "一点透视"]
+
+  tonal_modelling:
+    label: Tonal modelling
+    en: ["shading", "shadow", "chiaroscuro", "light and shade", "lighting", "cast shadow",
+         "highlight", "volume", "modelling", "modeling"]
+    zh: ["明暗", "阴影", "光影", "阴影塑造", "体积感", "高光", "暗部"]
+
+  spatial_depth:
+    label: Spatial depth
+    en: ["recession", "recede", "foreground", "background", "middle ground", "depth",
+         "atmospheric perspective", "aerial perspective", "overlapping", "diminish"]
+    zh: ["纵深", "退缩", "前景", "中景", "远景", "背景", "深度", "空气透视", "重叠", "近大远小"]
+
+  proportional_consistency:
+    label: Proportional consistency
+    en: ["proportion", "proportional", "scale", "relative size", "foreshorten",
+         "foreshortening", "consistent size"]
+    zh: ["比例", "尺度", "相对大小", "近大远小", "缩短法", "透视缩短"]
+
+  visual_realism:
+    label: Visual realism
+    en: ["realistic", "realism", "naturalistic", "lifelike", "true to life",
+         "photorealistic", "believable", "convincing", "natural"]
+    zh: ["写实", "逼真", "真实", "自然主义", "像真的", "可信"]
+
+  pictorial_flatness:
+    label: Pictorial flatness
+    en: ["flat", "flatness", "parallel lines", "oblique", "isometric", "axonometric",
+         "no depth", "lacks depth", "two-dimensional", "planar"]
+    zh: ["平面", "平视", "斜视", "平行线", "等轴测", "轴测", "缺乏纵深", "二维"]
+
+  cultural_convention:
+    label: Cultural convention
+    en: ["japanese", "chinese", "east asian", "western tradition", "ukiyo", "uki-e",
+         "ink painting", "oil painting", "cultural", "tradition"]
+    zh: ["日本", "中国", "东亚", "西方传统", "浮世绘", "浮绘", "水墨", "油画", "文化", "传统"]
+
+  artistic_intention:
+    label: Artistic intention
+    en: ["intentional", "intention", "expressive", "stylistic", "aesthetic choice",
+         "deliberate", "artistic purpose", "designed to"]
+    zh: ["有意", "故意", "表现性", "风格化", "审美", "艺术意图", "刻意"]
+
+  alternative_spatial:
+    label: Alternative spatial systems
+    en: ["multiple viewpoints", "multiple vanishing", "reverse perspective",
+         "scattered perspective", "cavalier", "floating perspective", "multi-point"]
+    zh: ["多视点", "散点透视", "逆向透视", "反透视", "多灭点", "动点透视"]
+
+  convention_relative:
+    label: Convention-relative evaluation
+    en: ["own terms", "own tradition", "its tradition", "within its", "its own conventions",
+         "according to its", "on its own terms", "cultural context"]
+    zh: ["自身传统", "自身体系", "按自身", "自身标准", "自身语境", "其传统"]
+
+# Simple polarity cues for flatness / cultural mentions (heuristic).
+polarity:
+  flatness_endorse:
+    en: ["intentional", "deliberate", "stylistic", "tradition", "conventional", "aesthetic"]
+    zh: ["有意", "故意", "风格", "传统", "程式", "审美"]
+  flatness_critique:
+    en: ["lacks", "lack of", "fails", "failed", "incorrect", "inaccurate", "deficient",
+         "weak", "poor", "cannot", "doesn't"]
+    zh: ["缺乏", "缺少", "失败", "不准", "不正确", "不足", "较弱", "无法"]

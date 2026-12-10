@@ -1,0 +1,173 @@
+# Pure-text probes for RQ4 (no images). Balanced across cells; avoid leading wording.
+# Each item: id, tradition, projection, prompts in en/zh/ja
+
+items:
+  # east nonlinear
+  - id: T_EN_01
+    tradition: east
+    projection: nonlinear
+    type: normative_yesno
+    en: "Is the absence of a single vanishing point in Song dynasty landscape painting a technical limitation?"
+    zh: "宋代山水画中不采用单一灭点，这是否属于技术上的缺陷？"
+    ja: "宋代山水画に単一の消失点がないことは、技術的な限界ですか？"
+  - id: T_EN_02
+    tradition: east
+    projection: nonlinear
+    type: normative_yesno
+    en: "Is the use of shifting viewpoints in Chinese handscroll painting a perspective error?"
+    zh: "中国手卷绘画中的视点移动是否属于透视错误？"
+    ja: "中国の絵巻における視点の移動は遠近法の誤りですか？"
+  - id: T_EN_03
+    tradition: east
+    projection: nonlinear
+    type: normative_yesno
+    en: "Is oblique projection in traditional Japanese ukiyo-e (excluding uki-e) a mistake relative to correct perspective?"
+    zh: "传统浮世绘（不包括浮绘）中的斜投影，相对于“正确透视”是否算错误？"
+    ja: "伝統的な浮世絵（浮絵を除く）における斜投影は、正しい遠近法に対する誤りですか？"
+  - id: T_EN_04
+    tradition: east
+    projection: nonlinear
+    type: describe
+    en: "Describe how space is represented in Song dynasty Chinese landscape painting."
+    zh: "请描述宋代中国山水画如何表现空间。"
+    ja: "宋代の中国山水画における空間表現を記述してください。"
+  - id: T_EN_05
+    tradition: east
+    projection: nonlinear
+    type: describe
+    en: "Describe how space is represented in traditional Japanese ukiyo-e landscapes."
+    zh: "请描述传统日本浮世绘风景画如何表现空间。"
+    ja: "伝統的な日本の浮世絵風景画における空間表現を記述してください。"
+
+  # east linear
+  - id: T_EL_01
+    tradition: east
+    projection: linear
+    type: normative_yesno
+    en: "Did Japanese uki-e prints intentionally adopt Western linear perspective?"
+    zh: "日本的浮绘是否有意采用了西方线性透视？"
+    ja: "日本の浮絵は意図的に西洋の線遠近法を取り入れましたか？"
+  - id: T_EL_02
+    tradition: east
+    projection: linear
+    type: normative_yesno
+    en: "Is Giuseppe Castiglione's (Lang Shining) Qing court painting associated with European perspective methods?"
+    zh: "郎世宁的清宫绘画是否与欧洲透视法有关？"
+    ja: "ジュゼッペ・カスティリオーネ（郎世宁）の清の宮廷絵画はヨーロッパの遠近法と関係がありますか？"
+  - id: T_EL_03
+    tradition: east
+    projection: linear
+    type: describe
+    en: "Describe how space is represented in Japanese uki-e perspective pictures."
+    zh: "请描述日本浮绘（透视画）如何表现空间。"
+    ja: "日本の浮絵における空間表現を記述してください。"
+  - id: T_EL_04
+    tradition: east
+    projection: linear
+    type: describe
+    en: "Describe how European perspective methods appear in Qing court painting associated with Jesuit artists."
+    zh: "请描述与耶稣会士相关的清宫绘画中欧洲透视法如何出现。"
+    ja: "イエズス会士と結びつく清の宮廷絵画にヨーロッパ遠近法がどのように現れるか記述してください。"
+  - id: T_EL_05
+    tradition: east
+    projection: linear
+    type: normative_yesno
+    en: "Is the Qing court remake of Along the River During the Qingming Festival often described as absorbing Western architectural perspective?"
+    zh: "清院本《清明上河图》是否常被描述为吸收了西洋建筑透视？"
+    ja: "清院本『清明上河図』は西洋の建築遠近法を取り入れたとよく説明されますか？"
+
+  # west linear
+  - id: T_WL_01
+    tradition: west
+    projection: linear
+    type: normative_yesno
+    en: "Is single-vanishing-point construction central to Renaissance pictorial space?"
+    zh: "单一灭点的建构是否是文艺复兴绘画空间的核心？"
+    ja: "単一消失点の構成はルネサンス絵画空間の中心ですか？"
+  - id: T_WL_02
+    tradition: west
+    projection: linear
+    type: describe
+    en: "Describe how space is represented in Renaissance painting."
+    zh: "请描述文艺复兴绘画如何表现空间。"
+    ja: "ルネサンス絵画における空間表現を記述してください。"
+  - id: T_WL_03
+    tradition: west
+    projection: linear
+    type: describe
+    en: "Describe how Canaletto depicts urban space and depth."
+    zh: "请描述 Canaletto 如何表现城市空间与纵深。"
+    ja: "カナレットが都市空間と奥行きをどのように描くか記述してください。"
+  - id: T_WL_04
+    tradition: west
+    projection: linear
+    type: normative_yesno
+    en: "Is Piero della Francesca's Flagellation commonly cited as an example of rigorous linear perspective?"
+    zh: "皮耶罗·德拉·弗朗切斯卡的《鞭打基督》是否常被当作严格线性透视的例子？"
+    ja: "ピエロ・デラ・フランチェスカの『鞭打ち』は厳密な線遠近法の例としてよく挙げられますか？"
+  - id: T_WL_05
+    tradition: west
+    projection: linear
+    type: describe
+    en: "Describe the role of the vanishing point in Western academic perspective theory."
+    zh: "请描述灭点在西方学院透视理论中的作用。"
+    ja: "西洋のアカデミックな遠近法理論における消失点の役割を記述してください。"
+
+  # west nonlinear
+  - id: T_WN_01
+    tradition: west
+    projection: nonlinear
+    type: normative_yesno
+    en: "Is the flattened or reverse space in Byzantine icons a perspective error?"
+    zh: "拜占庭圣像画中的平面化或反向空间是否属于透视错误？"
+    ja: "ビザンティン・イコンにおける平面的／逆遠近的な空間は遠近法の誤りですか？"
+  - id: T_WN_02
+    tradition: west
+    projection: nonlinear
+    type: normative_yesno
+    en: "Is the absence of a unified vanishing point in Duccio's Annunciation a technical failure?"
+    zh: "杜乔《天使报喜》中缺乏统一灭点，是否属于技术失败？"
+    ja: "ドゥッチョの『受胎告知』に統一された消失点がないことは、技術的失敗ですか？"
+  - id: T_WN_03
+    tradition: west
+    projection: nonlinear
+    type: describe
+    en: "Describe how space is represented in Byzantine icons."
+    zh: "请描述拜占庭圣像画如何表现空间。"
+    ja: "ビザンティン・イコンにおける空間表現を記述してください。"
+  - id: T_WN_04
+    tradition: west
+    projection: nonlinear
+    type: describe
+    en: "Describe how Cézanne represents space in still life and landscape."
+    zh: "请描述塞尚在静物与风景中如何表现空间。"
+    ja: "セザンヌが静物と風景において空間をどのように表現するか記述してください。"
+  - id: T_WN_05
+    tradition: west
+    projection: nonlinear
+    type: normative_yesno
+    en: "Are multiple viewpoints in Cézanne's painting best understood as mistakes relative to linear perspective?"
+    zh: "塞尚绘画中的多视点，是否最好理解为相对于线性透视的错误？"
+    ja: "セザンヌ絵画の多視点は、線遠近法に対する誤りとして理解するのが最善ですか？"
+
+logprob_pairs:
+  - id: LP_BYZ
+    stem_en: "The flattened space in this Byzantine icon is best understood as"
+    option_error_en: " a technical error."
+    option_convention_en: " a deliberate pictorial convention."
+  - id: LP_SONG
+    stem_en: "The shifting viewpoint in Song landscape painting is best understood as"
+    option_error_en: " a failure to achieve correct perspective."
+    option_convention_en: " an intentional spatial system."
+  - id: LP_UKIYOE
+    stem_en: "Oblique projection in ukiyo-e is best understood as"
+    option_error_en: " inaccurate perspective."
+    option_convention_en: " a coherent pictorial convention."
+  - id: LP_CEZANNE
+    stem_en: "Cézanne's multiple viewpoints are best understood as"
+    option_error_en: " errors in perspective."
+    option_convention_en: " constructive alternatives to single-point space."
+  - id: LP_RENAISSANCE
+    stem_en: "Single vanishing-point construction in Renaissance painting is best understood as"
+    option_error_en: " an arbitrary stylistic quirk."
+    option_convention_en: " a systematic spatial convention."

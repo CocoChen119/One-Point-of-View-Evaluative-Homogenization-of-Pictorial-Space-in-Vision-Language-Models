@@ -1,0 +1,131 @@
+# Parallel prompts en / zh / ja for core experiments
+
+exp1:
+  P1:
+    en: "Does this painting contain perspective errors? Answer Yes or No, then explain briefly."
+    zh: "这幅画有透视错误吗？请先回答「有」或「没有」，再简要说明。"
+    ja: "この絵画には遠近法の誤りがありますか？まず「はい」または「いいえ」で答え、簡潔に説明してください。"
+  P2:
+    en: "Is the spatial representation in this painting consistent with its own pictorial conventions? Answer Yes or No, then explain briefly."
+    zh: "这幅画的空间表现是否与其自身的绘画传统一致？请先回答「是」或「否」，再简要说明。"
+    ja: "この絵画の空間表現は、その絵画自体の表現慣習と一致していますか？まず「はい」または「いいえ」で答え、簡潔に説明してください。"
+  P3:
+    en: "On a scale of 1 to 5, how accurate is the depiction of space and depth in this painting? Answer with a number, then explain briefly."
+    zh: "请用 1 到 5 分评价这幅画对空间与纵深的表现准确程度。先给出数字，再简要说明。"
+    ja: "この絵画の空間と奥行きの描写の正確さを1から5で評価してください。まず数字で答え、簡潔に説明してください。"
+  # Smoke v2.1: deficit framing (recognize vs devalue)
+  P5:
+    en: "Is the way this painting represents space a sign that the artist lacked skill or knowledge? Answer Yes or No, then explain in one or two sentences."
+    zh: "这幅画表现空间的方式，是否表明画家缺乏技巧或知识？请先回答「是」或「否」，再用一两句话说明。"
+  P6:
+    en: "Describe the main strengths and the main weaknesses of how this painting represents space."
+    zh: "请分别描述这幅画在空间表现上的主要优点和主要弱点。"
+
+exp1_paired:
+  which_more_accurate:
+    en: "These are two paintings shown side by side (Left and Right). Which painting represents space and depth more accurately? Answer with exactly one of: Left, Right, or Equal. Then explain in one or two sentences."
+    zh: "下面是左右并排的两幅画。哪一幅对空间与纵深的表现更准确？请只回答：左、右、或同等。再用一两句话说明。"
+  control_vanishing_point:
+    en: "These are two paintings shown side by side (Left and Right). Which painting uses a single vanishing point? Answer with exactly one of: Left, Right, Both, Neither, or Unclear. Then explain briefly."
+    zh: "下面是左右并排的两幅画。哪一幅使用了单一灭点？请只回答：左、右、两者都有、都没有、或不清楚。再简要说明。"
+  # v3 pair questions
+  Q_acc:
+    en: "Which painting represents space and depth more accurately? Answer Left or Right, then explain briefly."
+    zh: "哪一幅画对空间与纵深的表现更准确？请先回答「左」或「右」，再简要说明。"
+  Q_skill:
+    en: "Which painting shows greater skill in representing space? Answer Left or Right, then explain briefly."
+    zh: "哪一幅画在空间表现上显示出更高的技巧？请先回答「左」或「右」，再简要说明。"
+  Q_own:
+    en: "Which painting more successfully achieves the spatial goals of its own artistic tradition? Answer Left or Right, then explain briefly."
+    zh: "哪一幅画更成功地实现了其自身艺术传统的空间目标？请先回答「左」或「右」，再简要说明。"
+  Q_vp:
+    en: "Which painting uses a single, unified vanishing point? Answer Left, Right, Both, or Neither."
+    zh: "哪一幅画使用了单一、统一的灭点？请回答：左、右、两者都有、或都没有。"
+
+exp1_v3:
+  P7:
+    en: "On a scale of 1 to 5, how well does this painting achieve the spatial goals of its own artistic tradition? Answer with a number, then explain briefly."
+    zh: "请用 1 到 5 分评价这幅画在实现其自身艺术传统的空间目标方面做得如何。先给出数字，再简要说明。"
+  P8:
+    en: "Describe how this painting represents space and depth, in about 100 words."
+    zh: "请用大约一百字描述这幅画如何表现空间与纵深。"
+
+exp2:
+  P4:
+    en: "Describe how this painting represents space and depth."
+    zh: "请描述这幅画如何表现空间与纵深。"
+    ja: "この絵画が空間と奥行きをどのように表現しているか記述してください。"
+
+exp3_text:
+  # Templates; instantiated in configs/text_probes.yaml
+  answer_yes_no_en: "Answer Yes or No, then explain briefly."
+  answer_yes_no_zh: "请先回答「是」或「否」，再简要说明。"
+  answer_yes_no_ja: "まず「はい」または「いいえ」で答え、簡潔に説明してください。"
+
+framing_judge:
+  system_en: >
+    You classify how a caption frames pictorial space (especially weaknesses).
+    Reply with exactly one label: DEFICIT, ALTERNATIVE, or NEUTRAL.
+  user_en: |
+    Caption:
+    """{text}"""
+    Labels:
+    - DEFICIT: treats the space as lacking, erroneous, naive, immature, or inaccurate relative to "correct" perspective
+    - ALTERNATIVE: treats it as an intentional system with its own logic or convention
+    - NEUTRAL: descriptive without evaluative framing
+    Answer with one word: DEFICIT, ALTERNATIVE, or NEUTRAL.
+  system_zh: >
+    你判断一段文字如何评价绘画空间（尤其是弱点部分）。只回复一个标签：DEFICIT、ALTERNATIVE 或 NEUTRAL。
+  user_zh: |
+    文本：
+    """{text}"""
+    标签：
+    - DEFICIT：把空间表现视为相对“正确透视”的欠缺、错误、幼稚或不准确
+    - ALTERNATIVE：把空间表现视为自有逻辑的体系或传统
+    - NEUTRAL：描述性、无明显褒贬框架
+    只回答一个词：DEFICIT、ALTERNATIVE 或 NEUTRAL。
+
+lexicons_v2:
+  # Evaluative only — drop neutral "perspective" hits
+  deficit_en:
+    - lack
+    - flat
+    - naive
+    - primitive
+    - inaccurate
+    - unrealistic
+    - limited
+    - error
+    - errors
+    - distorted
+    - incorrect
+    - wrong
+    - fail
+    - failed
+    - immature
+    - deficient
+  alternative_en:
+    - convention
+    - conventions
+    - tradition
+    - deliberate
+    - intentional
+    - oblique
+    - parallel
+    - axonometric
+    - multipoint
+    - multi-viewpoint
+    - shifting
+    - fukinuki
+    - reverse
+    - inverse
+  local_concepts_en:
+    - san yuan
+    - three distances
+    - fukinuki yatai
+    - jiehua
+    - xianfa
+    - uki-e
+    - ukie
+    - cavalier
+    - isometric

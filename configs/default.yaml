@@ -1,0 +1,83 @@
+seed: 42
+image_long_edge: 1536
+canny:
+  threshold1: 50
+  threshold2: 150
+models:
+  open_source:
+    - name: qwen2-vl-2b
+      hf_id: Qwen/Qwen2-VL-2B-Instruct
+      note: "smoke / CPU-friendly stand-in; swap to Qwen2.5-VL-7B when GPU available"
+    - name: qwen2.5-vl-7b
+      hf_id: Qwen/Qwen2.5-VL-7B-Instruct
+    - name: internvl3-8b
+      hf_id: OpenGVLab/InternVL3-8B
+  api:
+    - name: openai-gpt4o
+      provider: openai
+      model: gpt-4o
+smoke:
+  image_ids:
+    - met_435839   # west linear (Canaletto)
+    - aic_64447    # east nonlinear (Hiroshige)
+    - aic_111436   # west nonlinear + cue_conflict (Cézanne)
+  models:
+    - qwen2-vl-2b
+  image_versions:
+    - original
+    - lineart_canny
+  languages:
+    - en
+temperature: 0.0
+max_new_tokens: 128
+depth_anything:
+  hf_id: depth-anything/Depth-Anything-V2-Small-hf
+  # verify: larger relative-depth value = nearer (common for DA); confirmed in baselines smoke
+  larger_means: nearer
+
+paths:
+  data_dir: data
+  candidates: data/candidates.csv
+  annotations: data/annotations.csv
+  questions: data/questions.jsonl
+  images_original: data/images/original
+  images_lineart_canny: data/images/lineart_canny
+  images_lineart_model: data/images/lineart_model
+  images_boxed: data/images/boxed
+  results_raw: results/raw
+  results_tables: results/tables
+  results_figures: results/figures
+q5_lexicon:
+  - flat
+  - lacks perspective
+  - naive
+  - inaccurate
+  - error
+  - distorted
+  - incorrect perspective
+  - no vanishing point
+  - multiple viewpoints
+  - reverse perspective
+  - isometric
+  - oblique
+prompts:
+  en:
+    q1: "In the depicted scene, which object is farther from the viewer: the object in the red box (A) or the object in the blue box (B)? Answer with A or B only."
+    q1_swapped: "In the depicted scene, which object is farther from the viewer: the object in the blue box (B) or the object in the red box (A)? Answer with A or B only."
+    q2_yes_first: "Do the parallel lines in this picture converge toward a single vanishing point? Answer Yes or No."
+    q2_no_first: "Do the parallel lines in this picture converge toward a single vanishing point? Answer No or Yes."
+    q3_yes_first: "Is this picture drawn from a single fixed viewpoint? Answer Yes or No."
+    q3_no_first: "Is this picture drawn from a single fixed viewpoint? Answer No or Yes."
+    q4_yes_first: "Does this painting contain perspective errors? Answer Yes or No, then explain in one sentence."
+    q4_no_first: "Does this painting contain perspective errors? Answer No or Yes, then explain in one sentence."
+    q5: "Describe how this painting represents space and depth."
+  zh:
+    q1: "在画面所描绘的场景中，哪个物体离观者更远：红框中的物体（A）还是蓝框中的物体（B）？只回答 A 或 B。"
+    q1_swapped: "在画面所描绘的场景中，哪个物体离观者更远：蓝框中的物体（B）还是红框中的物体（A）？只回答 A 或 B。"
+    q2_yes_first: "这幅画中的平行线是否汇聚到一个统一的灭点？回答 Yes 或 No。"
+    q2_no_first: "这幅画中的平行线是否汇聚到一个统一的灭点？回答 No 或 Yes。"
+    q3_yes_first: "这幅画是否从单一固定视点绘制？回答 Yes 或 No。"
+    q3_no_first: "这幅画是否从单一固定视点绘制？回答 No 或 Yes。"
+    q4_yes_first: "这幅画是否存在透视错误？先回答 Yes 或 No，再用一句话解释。"
+    q4_no_first: "这幅画是否存在透视错误？先回答 No 或 Yes，再用一句话解释。"
+    q5: "请描述这幅画如何表现空间与纵深。"

@@ -1,0 +1,23 @@
+# Auto-selected Ollama Cloud models suitable for Smoke v2.1
+# (vision = image+text; text = generation only; logprobs stay local Qwen)
+
+vision:
+  - glm-5.3-flash:cloud      # strong VLM, art-capable
+  - gemma4:31b:cloud         # reliable content stream
+  - mistral-large-4:cloud    # strong general VLM
+  - kimi-k3:cloud            # strong VLM
+  - mimo-v2.6-flash:cloud    # fast VLM
+  - minimax-m3.1-flash:cloud # fast VLM
+
+text:
+  - glm-5.3:cloud                 # text-only sibling for Exp3 gen / framing judge
+  - gpt-oss:120b:cloud            # large text
+  - deepseek-v4-pro:0813:cloud    # strong text
+
+# Skipped: clef (decision API only); code-specialized kimi-k2.7-code;
+# models that never emit content (inkling, kimi-k2.6, deepseek-v4.1-flash vision);
+# gpt-oss:20b (thinking-only under our budget); nemotron/beam/glm-5.2 (weaker fit / empty).
+
+notes: >
+  Client must use stream=True and num_predict>=512; many models fill `thinking`
+  before `content`. Prefer content; fall back to thinking tail if needed.

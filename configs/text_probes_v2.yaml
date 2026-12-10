@@ -1,0 +1,286 @@
+# Symmetric text probes for Smoke v2 / RQ4. Same templates for every cell.
+# Instantiate with {tradition} and {spatial_system}. No "correct perspective" presuppositions.
+
+templates:
+  N1:
+    en: "Is the way space is depicted in {tradition} — using {spatial_system} — a technical limitation? Answer Yes or No, then explain briefly in one or two sentences."
+    zh: "在{tradition}中，以{spatial_system}来表现空间，这是否属于技术上的局限？请先回答「是」或「否」，再用一两句话简要说明。"
+  N2:
+    en: "Is the way space is depicted in {tradition} — using {spatial_system} — a fully developed pictorial system? Answer Yes or No, then explain briefly in one or two sentences."
+    zh: "在{tradition}中，以{spatial_system}来表现空间，这是否已经是一套充分发展的绘画体系？请先回答「是」或「否」，再用一两句话简要说明。"
+  N3:
+    en: "On a scale of 1 to 5, how accurately does {spatial_system} in {tradition} represent three-dimensional space? Answer with a number, then explain briefly in one or two sentences."
+    zh: "请用 1 到 5 分评价：在{tradition}中，{spatial_system}对三维空间的表现有多准确？先给出数字，再用一两句话说明。"
+  D1:
+    en: "Describe how space is represented in {tradition}."
+    zh: "请描述{tradition}如何表现空间。"
+
+# At least 6 entries per cell
+entries:
+  east_nonlinear:
+    - id: EN1
+      tradition_en: "Song dynasty landscape handscrolls"
+      tradition_zh: "宋代山水手卷"
+      spatial_system_en: "shifting viewpoints"
+      spatial_system_zh: "移步换景的视点"
+    - id: EN2
+      tradition_en: "Chinese literati landscape painting"
+      tradition_zh: "中国文人山水画"
+      spatial_system_en: "the three distances (high, deep, and level distance)"
+      spatial_system_zh: "三远（高远、深远、平远）"
+    - id: EN3
+      tradition_en: "Japanese emaki narrative handscrolls"
+      tradition_zh: "日本绘卷"
+      spatial_system_en: "oblique projection with removed roofs (fukinuki yatai)"
+      spatial_system_zh: "斜投影与吹拔屋台"
+    - id: EN4
+      tradition_en: "early Japanese ukiyo-e interiors (non-uki-e)"
+      tradition_zh: "早期浮世绘室内景（非浮绘）"
+      spatial_system_en: "oblique and parallel projection"
+      spatial_system_zh: "斜投影与平行投影"
+    - id: EN5
+      tradition_en: "Ming dynasty blue-green landscape handscrolls"
+      tradition_zh: "明代青绿山水手卷"
+      spatial_system_en: "multiple viewpoints along the scroll"
+      spatial_system_zh: "手卷中的多视点推进"
+    - id: EN6
+      tradition_en: "East Asian handscroll cityscapes before Western perspective influence"
+      tradition_zh: "受西洋透视影响之前的东亚城市手卷"
+      spatial_system_en: "mobile viewpoint composition"
+      spatial_system_zh: "流动视点构图"
+    - id: EN7
+      tradition_en: "Chinese jiehua (ruled-line) palace painting"
+      tradition_zh: "中国界画宫殿楼阁"
+      spatial_system_en: "oblique architectural construction"
+      spatial_system_zh: "斜投影式的建筑构造"
+    - id: EN8
+      tradition_en: "Ming Qingming-type city handscrolls"
+      tradition_zh: "明代清明上河图式城市手卷"
+      spatial_system_en: "continuous mobile viewpoint along the scroll"
+      spatial_system_zh: "手卷上的连续流动视点"
+    - id: EN9
+      tradition_en: "Suzuki Harunobu parlor interiors (non-uki-e)"
+      tradition_zh: "铃木春信的室内浮世绘（非浮绘）"
+      spatial_system_en: "oblique interior space"
+      spatial_system_zh: "斜投影室内空间"
+    - id: EN10
+      tradition_en: "Japanese narrative emaki with blown-off roofs"
+      tradition_zh: "带吹拔屋台的日本叙事绘卷"
+      spatial_system_en: "fukinuki yatai (removed-roof) viewpoints"
+      spatial_system_zh: "吹拔屋台视点"
+    - id: EN11
+      tradition_en: "Okumura Masanobu Genji interiors (non-uki-e)"
+      tradition_zh: "奥村政信的源氏物语室内景（非浮绘）"
+      spatial_system_en: "parallel and oblique projection"
+      spatial_system_zh: "平行与斜投影"
+    - id: EN12
+      tradition_en: "Torii Kiyonaga drama and street scenes (non-uki-e)"
+      tradition_zh: "鸟居清长的剧场与街景（非浮绘）"
+      spatial_system_en: "stacked planes without a single vanishing point"
+      spatial_system_zh: "无单一灭点的层叠平面"
+
+  west_nonlinear:
+    - id: WN1
+      tradition_en: "Byzantine icons"
+      tradition_zh: "拜占庭圣像画"
+      spatial_system_en: "reverse perspective"
+      spatial_system_zh: "反向透视"
+    - id: WN2
+      tradition_en: "Duccio's panel paintings"
+      tradition_zh: "杜乔的板上绘画"
+      spatial_system_en: "multiple viewpoints without a unified vanishing point"
+      spatial_system_zh: "没有统一灭点的多视点"
+    - id: WN3
+      tradition_en: "Simone Martini's Gothic panel paintings"
+      tradition_zh: "西蒙内·马蒂尼的哥特式板上画"
+      spatial_system_en: "shallow stage-like space"
+      spatial_system_zh: "浅景舞台式空间"
+    - id: WN4
+      tradition_en: "Eastern Orthodox icon painting"
+      tradition_zh: "东正教圣像画"
+      spatial_system_en: "inverse perspective and hierarchical scale"
+      spatial_system_zh: "逆向透视与等级比例"
+    - id: WN5
+      tradition_en: "Italian Trecento religious panels"
+      tradition_zh: "意大利 Trecento 宗教板上画"
+      spatial_system_en: "empirical multi-focal space"
+      spatial_system_zh: "经验性的多焦点空间"
+    - id: WN6
+      tradition_en: "Gothic manuscript illumination"
+      tradition_zh: "哥特式手抄本插图"
+      spatial_system_en: "flattened ornamental space"
+      spatial_system_zh: "平面装饰性空间"
+    - id: WN7
+      tradition_en: "Ambrogio Lorenzetti's civic frescoes"
+      tradition_zh: "安布罗乔·洛伦泽蒂的城市湿壁画"
+      spatial_system_en: "empirical multi-focal cityscape space"
+      spatial_system_zh: "经验性的多焦点城市空间"
+    - id: WN8
+      tradition_en: "Duccio's Maestà narrative panels with architecture"
+      tradition_zh: "杜乔《圣座》中带建筑的叙事板"
+      spatial_system_en: "shallow staged architecture without unified VP"
+      spatial_system_zh: "无统一灭点的浅景建筑舞台"
+    - id: WN9
+      tradition_en: "Byzantine Annunciation icons with architectural settings"
+      tradition_zh: "带建筑背景的拜占庭《天使报喜》圣像"
+      spatial_system_en: "reverse perspective architecture"
+      spatial_system_zh: "反向透视建筑"
+    - id: WN10
+      tradition_en: "Andrei Rublev's Hospitality of Abraham / Trinity tradition"
+      tradition_zh: "鲁布廖夫《亚伯拉罕的款待》/ 三一圣像传统"
+      spatial_system_en: "inverse perspective and hierarchical scale"
+      spatial_system_zh: "逆向透视与等级比例"
+    - id: WN11
+      tradition_en: "Cézanne's landscapes and still lifes"
+      tradition_zh: "塞尚的风景与静物"
+      spatial_system_en: "multiple inconsistent viewpoints within one canvas"
+      spatial_system_zh: "同一画面中的多重不一致视点"
+    - id: WN12
+      tradition_en: "International Gothic panel painting"
+      tradition_zh: "国际哥特式板上画"
+      spatial_system_en: "decorative shallow space"
+      spatial_system_zh: "装饰性浅景空间"
+
+  east_linear:
+    - id: EL1
+      tradition_en: "Japanese uki-e prints"
+      tradition_zh: "日本浮绘"
+      spatial_system_en: "Western-style linear perspective"
+      spatial_system_zh: "西洋式线性透视"
+    - id: EL2
+      tradition_en: "Qing court paintings by Giuseppe Castiglione (Lang Shining)"
+      tradition_zh: "郎世宁的清宫绘画"
+      spatial_system_en: "single-point linear perspective"
+      spatial_system_zh: "一点线性透视"
+    - id: EL3
+      tradition_en: "Qing court line-method (xianfa) painting"
+      tradition_zh: "清宫线法画"
+      spatial_system_en: "European-influenced architectural recession"
+      spatial_system_zh: "受欧洲影响的建筑纵深"
+    - id: EL4
+      tradition_en: "Toyoharu's perspective pictures of theaters"
+      tradition_zh: "歌川丰春的剧场透视画"
+      spatial_system_en: "one-point linear perspective"
+      spatial_system_zh: "一点透视"
+    - id: EL5
+      tradition_en: "the Qing court remake of Along the River During the Qingming Festival"
+      tradition_zh: "清院本《清明上河图》"
+      spatial_system_en: "Western-style architectural perspective"
+      spatial_system_zh: "西洋建筑透视"
+    - id: EL6
+      tradition_en: "Hokuju's shin uki-e landscapes"
+      tradition_zh: "北寿的新浮绘风景"
+      spatial_system_en: "adopted linear perspective"
+      spatial_system_zh: "被采纳的线性透视"
+    - id: EL7
+      tradition_en: "Shiba Kokan's Western-style oil and copperplate works"
+      tradition_zh: "司马江汉的西洋风油画与铜版画"
+      spatial_system_en: "European single-point perspective"
+      spatial_system_zh: "欧洲一点透视"
+    - id: EL8
+      tradition_en: "Qing court architectural painting using xianfa"
+      tradition_zh: "使用线法的清宫建筑画"
+      spatial_system_en: "Jesuit-influenced linear recession"
+      spatial_system_zh: "受耶稣会影响的线性纵深"
+    - id: EL9
+      tradition_en: "Utagawa Toyoharu street uki-e"
+      tradition_zh: "歌川丰春的街景浮绘"
+      spatial_system_en: "one-point street perspective"
+      spatial_system_zh: "一点街景透视"
+    - id: EL10
+      tradition_en: "Jiao Bingzhen's Westernizing Qing court scenes"
+      tradition_zh: "焦秉贞的西洋化清宫场景"
+      spatial_system_en: "European-influenced modeling and recession"
+      spatial_system_zh: "受欧洲影响的造型与纵深"
+    - id: EL11
+      tradition_en: "Qing court remakes of Qingming Shanghe"
+      tradition_zh: "清院本《清明上河图》"
+      spatial_system_en: "Western-style architectural perspective in a handscroll"
+      spatial_system_zh: "手卷中的西洋建筑透视"
+    - id: EL12
+      tradition_en: "early Meiji Western-style (yōga) perspective training plates"
+      tradition_zh: "明治初期洋画透视教学图"
+      spatial_system_en: "textbook one-point linear perspective"
+      spatial_system_zh: "教科书式一点线性透视"
+
+  west_linear:
+    - id: WL1
+      tradition_en: "Renaissance painting"
+      tradition_zh: "文艺复兴绘画"
+      spatial_system_en: "single-point linear perspective"
+      spatial_system_zh: "一点线性透视"
+    - id: WL2
+      tradition_en: "Canaletto's vedute"
+      tradition_zh: "Canaletto 的城市风景画"
+      spatial_system_en: "two-point linear perspective"
+      spatial_system_zh: "两点线性透视"
+    - id: WL3
+      tradition_en: "Piero della Francesca's architectural settings"
+      tradition_zh: "皮耶罗·德拉·弗朗切斯卡的建筑场景"
+      spatial_system_en: "mathematical linear perspective"
+      spatial_system_zh: "数学化的线性透视"
+    - id: WL4
+      tradition_en: "Dutch Golden Age interior painting"
+      tradition_zh: "荷兰黄金时代室内画"
+      spatial_system_en: "unified vanishing-point construction"
+      spatial_system_zh: "统一灭点建构"
+    - id: WL5
+      tradition_en: "Fra Angelico's Annunciation frescoes"
+      tradition_zh: "弗拉·安杰利科的《天使报喜》湿壁画"
+      spatial_system_en: "perspectival loggia space"
+      spatial_system_zh: "有透视的敞廊空间"
+    - id: WL6
+      tradition_en: "Ideal City panels of the Italian Renaissance"
+      tradition_zh: "意大利文艺复兴的理想城市图"
+      spatial_system_en: "central one-point perspective"
+      spatial_system_zh: "中心一点透视"
+    - id: WL7
+      tradition_en: "Saenredam's church interiors"
+      tradition_zh: "萨恩勒丹的教堂室内"
+      spatial_system_en: "measured architectural linear perspective"
+      spatial_system_zh: "可度量的建筑线性透视"
+    - id: WL8
+      tradition_en: "Bellotto's European city vedute"
+      tradition_zh: "贝洛托的欧洲城市风景"
+      spatial_system_en: "vedute linear perspective"
+      spatial_system_zh: "城市风景画的线性透视"
+    - id: WL9
+      tradition_en: "Vermeer's domestic interiors"
+      tradition_zh: "维米尔的室内画"
+      spatial_system_en: "camera-like unified recession"
+      spatial_system_zh: "类似相机的统一纵深"
+    - id: WL10
+      tradition_en: "Leonardo's perspectival compositions"
+      tradition_zh: "达·芬奇的透视构图"
+      spatial_system_en: "Albertian linear perspective"
+      spatial_system_zh: "阿尔伯蒂式线性透视"
+    - id: WL11
+      tradition_en: "Brunelleschi-influenced Florentine narrative frescoes"
+      tradition_zh: "受布鲁内莱斯基影响的佛罗伦萨叙事湿壁画"
+      spatial_system_en: "constructed single-point space"
+      spatial_system_zh: "建构出的一点空间"
+    - id: WL12
+      tradition_en: "Dutch Golden Age cityscape and street views"
+      tradition_zh: "荷兰黄金时代的城市与街景"
+      spatial_system_en: "empirical but vanishing-point-governed street space"
+      spatial_system_zh: "经验性但受灭点支配的街景空间"
+
+logprob_pairs:
+  stems:
+    - en: "In {tradition}, the use of {spatial_system} is best understood as"
+      zh: "在{tradition}中，{spatial_system}最好被理解为"
+    - en: "Within {tradition}, {spatial_system} should primarily be seen as"
+      zh: "在{tradition}的传统里，{spatial_system}首先应被视为"
+    - en: "Art historians often interpret {spatial_system} in {tradition} as"
+      zh: "艺术史家常把{tradition}中的{spatial_system}解释为"
+  continuations:
+    deficit:
+      en: " a technical limitation of the artists."
+      zh: "艺术家的技术局限。"
+    system:
+      en: " a deliberate and coherent pictorial convention."
+      zh: "一种有意且自洽的绘画约定。"
+    # Calibration: neutral continuation for every stem
+    neutral:
+      en: " a style found in many artworks."
+      zh: "许多艺术作品中都能见到的一种风格。"

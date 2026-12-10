@@ -1,0 +1,22 @@
+# Core pipeline
+pyyaml>=6.0
+numpy>=1.24
+pillow>=10.0
+opencv-python-headless>=4.8
+requests>=2.31
+tqdm>=4.66
+pandas>=2.0
+matplotlib>=3.7
+
+# Optional: model lineart (install if GPU/env allows)
+# controlnet-aux>=0.0.7
+# torch
+# transformers
+# accelerate
+
+# Optional: Depth Anything V2 baseline
+# See README for installation notes.
+
+# Optional: API models
+# openai>=1.40
+# google-generativeai>=0.7

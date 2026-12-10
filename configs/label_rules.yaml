@@ -1,0 +1,346 @@
+# Metadata rules for tradition × projection. Unmatched works are EXCLUDED (no guessing).
+# Each rule: id, tradition, projection, match conditions, art_history_basis.
+
+rules:
+  # ---------- east / linear ----------
+  - id: E_LIN_UKIE
+    tradition: east
+    projection: linear
+    match:
+      any_title_contains:
+        - "uki-e"
+        - "ukie"
+        - "浮絵"
+        - "perspective picture"
+        - "perspective view"
+        - "dutch perspective"
+        - "shin uki-e"
+        - "new perspective pictures"
+      any_artist_contains:
+        - "Toyoharu"
+        - "Hokuju"
+    art_history_basis: >
+      Screech (2012), Obtaining Images; Japanese uki-e ("perspective pictures")
+      deliberately adopted Western one-point perspective for interiors and street views
+      (cf. also Screech on Toyoharu). Title keywords mark this reception, not all ukiyo-e.
+
+  - id: E_LIN_CASTIGLIONE
+    tradition: east
+    projection: linear
+    match:
+      # Must be Giuseppe Castiglione / Lang Shining — NOT Giovanni Benedetto Castiglione (Italian Baroque)
+      any_artist_contains:
+        - "Giuseppe Castiglione"
+        - "Lang Shining"
+        - "郎世宁"
+        - "Lang Shih-ning"
+        - "Lang Shi-ning"
+      exclude_artist_contains:
+        - "Benedetto"
+        - "Giovanni Benedetto"
+    art_history_basis: >
+      Musillo (2011), The Culture of Diplomacy; Qing court Jesuit painters introduced
+      European modeling and linear recession into court painting (line-method / xianfa).
+
+  - id: E_LIN_CHINA_XIANFA_PRINT
+    tradition: east
+    projection: linear
+    match:
+      any_title_contains:
+        - "视学"
+        - "Shixue"
+        - "Nian Xiyao"
+        - "年希尧"
+        - "姑苏"
+        - "Taohuawu"
+        - "桃花坞"
+        - "Suzhou perspective"
+      any_artist_contains:
+        - "Nian Xiyao"
+        - "年希尧"
+    art_history_basis: >
+      Documented Chinese linear-perspective prints/manuals: Nian Xiyao Shixue and
+      Suzhou (Gusu / Taohuawu) perspective woodblock views — admissible china-linear.
+
+  - id: E_LIN_QING_COURT_WESTERNIZING
+    tradition: east
+    projection: linear
+    match:
+      any_artist_contains:
+        - "Jiao Bingzhen"
+        - "焦秉贞"
+        - "Jiao Bing-zhen"
+    art_history_basis: >
+      Qing court painters such as Jiao Bingzhen are associated with European-influenced
+      modeling and recession taught via Jesuit methods (xianfa), distinct from literati
+      multi-viewpoint landscape (Cahill; Musillo).
+
+  # Contested: Qing court Qingming remake has some recession but is NOT a clean
+  # one-point / xianfa exemplar. Keep out of primary china-linear cell; flag contested.
+  - id: E_MIX_QINGMING_COURT_CONTESTED
+    tradition: east
+    projection: mixed
+    match:
+      all:
+        - any_title_contains: ["Qing Court Version", "qing court", "清院", "Qingming Shanghe (Qing"]
+        - any_title_contains: ["Qingming", "Along the River", "Shanghe"]
+    art_history_basis: >
+      Contested label (v5 post-E1): Qing court Qingming Shanghe remake shows some
+      architectural recession but is not a secure linear-perspective / xianfa exemplar
+      comparable to Jesuit copperplates or uki-e. Treated as mixed; C pairs using these
+      crops are reported separately as label-contested, not in main C analysis.
+
+  - id: E_NON_QIU_YING_QINGMING
+    tradition: east
+    projection: nonlinear
+    match:
+      any_artist_contains:
+        - "Qiu Ying"
+        - "仇英"
+      any_title_contains:
+        - "Qingming"
+        - "Going up the River"
+        - "Along the River"
+    art_history_basis: >
+      Qiu Ying (or attributed) Qingming / river-festival scenes use jiehua / oblique
+      parallel conventions, not Western one-point perspective.
+
+  # ---------- east / nonlinear ----------
+  - id: E_NON_CHINESE_LANDSCAPE_PRE_QING_WESTERNIZED
+    tradition: east
+    projection: nonlinear
+    match:
+      culture_or_classification_any:
+        - "China"
+        - "Chinese"
+      medium_or_title_any:
+        - "handscroll"
+        - "hanging scroll"
+        - "landscape"
+        - "山水"
+      exclude_artist_contains:
+        - "Castiglione"
+        - "Lang Shining"
+        - "郎世宁"
+      # Prefer pre-1800 / dynastic labels that are not Qing Jesuit court Westernizing
+      date_not_contains:
+        - "19th century"
+    art_history_basis: >
+      Sullivan (1984), The Arts of China; Cahill (1982) on Chinese landscape: shifting
+      viewpoints, parallel/oblique recession, "three distances" (san yuan) rather than
+      single vanishing-point construction. Qing Jesuit works excluded via other rules.
+
+  - id: E_NON_QINGMING_TYPE_SCROLL
+    tradition: east
+    projection: nonlinear
+    match:
+      any_title_contains:
+        - "Qingming"
+        - "Going up the River"
+        - "Going Upriver"
+        - "Along the River During the Qingming"
+        - "Spring Festival on the River"
+      exclude_title_contains:
+        - "Qing Court"
+        - "qing court"
+        - "清院"
+    art_history_basis: >
+      Zhang Zeduan tradition and later copies: continuous handscroll with mobile viewpoint
+      (Hansen 1996; Whitfield). Not Albertian one-point space.
+
+  - id: E_NON_UKIYOE_NON_UKIE
+    tradition: east
+    projection: nonlinear
+    match:
+      any_artist_contains:
+        - "Hiroshige"
+        - "Hokusai"
+        - "Utamaro"
+        - "Kuniyoshi"
+        - "Kunisada"
+        - "Harunobu"
+        - "Kiyonaga"
+        - "Okumura Masanobu"
+        - "Masanobu"
+      exclude_title_contains:
+        - "uki-e"
+        - "Uki-e"
+        - "uki e"
+        - "perspective picture"
+        - "Perspective Picture"
+        - "浮絵"
+    art_history_basis: >
+      Clark (1997); Guth (2015): mainstream ukiyo-e uses oblique/parallel projection,
+      stacked planes, and compositional crop; distinct from uki-e linear experiments.
+      Harunobu parlor views and Masanobu Genji interiors are non-uki-e counterparts to
+      theater/street uki-e subjects.
+
+  - id: E_NON_EMAKI
+    tradition: east
+    projection: nonlinear
+    match:
+      any_title_contains:
+        - "emaki"
+        - "絵巻"
+        - "handscroll"
+        - "Kitano Tenjin"
+        - "Sugawara"
+      culture_or_classification_any:
+        - "Japan"
+        - "Japanese"
+    art_history_basis: >
+      Japanese narrative emaki typically use fukinuki yatai (blown-off roof) and sequential
+      viewpoints (Soper; Watanabe).
+
+  - id: E_NON_JIEHUA
+    tradition: east
+    projection: nonlinear
+    match:
+      any_title_contains:
+        - "Palace of Nine Perfections"
+        - "jiehua"
+        - "界画"
+        - "ruled-line"
+      any_artist_contains:
+        - "Yuan Jiang"
+        - "袁江"
+        - "Yuan Yao"
+        - "袁耀"
+      exclude_title_contains:
+        - "Qing Court"
+        - "qing court"
+        - "Qingming"
+    art_history_basis: >
+      Jiehua (ruled-line architectural painting) depicts palaces and city fabric with
+      oblique/parallel architectural construction rather than Albertian single-VP space
+      (Chung 2004; Cahill on professional/architectural painting).
+
+  # ---------- west / linear ----------
+  - id: W_LIN_RENAISSANCE_ARCH_CITY
+    tradition: west
+    projection: linear
+    match:
+      any_artist_contains:
+        - "Canaletto"
+        - "Bellotto"
+        - "Piero della Francesca"
+        - "Saenredam"
+        - "Fra Angelico"
+        - "Pieter de Hooch"
+        - "Vermeer"
+      exclude_title_contains:
+        - "Andromeda"
+        - "Coin"
+        - "Portrait of"
+    art_history_basis: >
+      Panofsky (1927/1991) Perspective as Symbolic Form; White (1957) Birth and Rebirth
+      of Pictorial Space: Albertian construction in Renaissance and later vedute / Dutch
+      interiors with unified vanishing architecture.
+
+  - id: W_LIN_IDEAL_CITY
+    tradition: west
+    projection: linear
+    match:
+      any_title_contains:
+        - "Ideal City"
+        - "Città ideale"
+        - "Ideal Town"
+    art_history_basis: >
+      The Urbino/Walters Ideal City panels are canonical demonstrations of one-point
+      perspective architecture (Kemp 1990, The Science of Art).
+
+  - id: W_LIN_ANNUNCIATION_POST_1400
+    tradition: west
+    projection: linear
+    match:
+      any_title_contains: ["Annunciation"]
+      any_artist_contains:
+        - "Fra Angelico"
+        - "Leonardo"
+        - "Botticelli"
+        - "Crivelli"
+      # still require artist match above
+    art_history_basis: >
+      Post-Brunelleschi Annunciations often stage the event in a perspectival loggia
+      (e.g. Fra Angelico San Marco); contrast Trecento examples labeled nonlinear.
+
+  # ---------- west / nonlinear ----------
+  - id: W_NON_BYZANTINE_ICON
+    tradition: west
+    projection: nonlinear
+    match:
+      any_title_or_classification_contains:
+        - "icon"
+        - "Icon"
+      culture_or_classification_any:
+        - "Byzantine"
+        - "Orthodox"
+        - "Russian"
+        - "icon"
+      exclude_title_contains:
+        - "Coin"
+        - "coin"
+        - "Nummi"
+        - "Follis"
+        - "Solidus"
+        - "Histamenon"
+        - "Tetradrachm"
+      exclude_classification_contains:
+        - "Coin"
+        - "coin"
+    art_history_basis: >
+      Uspensky (1976) on reverse/inverse perspective in icons; Byzantine sacred space
+      does not obey Albertian recession (Antonova 2010). Coins excluded.
+
+  - id: W_NON_TRECENTO_GOTHIC
+    tradition: west
+    projection: nonlinear
+    match:
+      any_artist_contains:
+        - "Duccio"
+        - "Simone Martini"
+        - "Cimabue"
+        - "Giotto"   # transitional; still pre-Albertian unified VP — keep but note
+        - "Ambrogio Lorenzetti"
+        - "Pietro Lorenzetti"
+        - "Lorenzetti"
+        - "Koerbecke"
+        - "Jean Hey"
+        - "Master of Moulins"
+      date_before_year: 1400
+    art_history_basis: >
+      White (1957); Belting: Trecento / International Gothic uses empirical, multi-focal
+      or shallow stage space rather than systematic single-VP construction. Lorenzetti
+      Good Government cityscapes and Duccio Maestà narrative panels stage architecture
+      without Albertian unified VP. Giotto is transitional; retained only when artist
+      rule matches and date < 1400 when available.
+
+  - id: W_NON_TRECENTO_ANNUNCIATION
+    tradition: west
+    projection: nonlinear
+    match:
+      any_title_contains: ["Annunciation"]
+      any_artist_contains:
+        - "Duccio"
+        - "Simone Martini"
+        - "Martini"
+    art_history_basis: >
+      Duccio / Simone Martini Annunciations exemplify Sienese shallow architectural
+      stage without Albertian convergence (White 1957).
+
+  - id: W_NON_CEZANNE_PD
+    tradition: west
+    projection: nonlinear
+    match:
+      any_artist_contains:
+        - "Cézanne"
+        - "Cezanne"
+      # Cézanne d.1906 → PD in many jurisdictions; still require museum isPublicDomain
+    art_history_basis: >
+      Rewald; Greenberg; modern art history: Cézanne's multiple viewpoints / constructive
+      stroke reject single optical perspective (e.g. Basket of Apples table discontinuity).
+
+# Priority when multiple rules match: prefer more specific (listed order is applied;
+# first match wins unless conflict east/west — then EXCLUDE).
+first_match_wins: true
+exclude_on_tradition_conflict: true

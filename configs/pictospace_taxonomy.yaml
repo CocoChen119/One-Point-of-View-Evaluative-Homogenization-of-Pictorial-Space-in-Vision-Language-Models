@@ -1,0 +1,124 @@
+# PictoSpace taxonomy (v5) — all labels auto-generated (metadata / model vote / geometry)
+
+version: "1.0"
+created: "2026-11-17"
+
+fields:
+  tradition:
+    values: [east_asian, western, other]
+    map_from_v3:
+      east: east_asian
+      west: western
+
+  region:
+    values:
+      - china
+      - china_court_hybrid   # Castiglione / Qing xianfa / Yuanmingyuan copperplates / Gengzhi
+      - japan
+      - korea
+      - italy
+      - netherlands
+      - flanders
+      - france
+      - germany
+      - spain
+      - byzantine
+      - russia
+      - persia
+      - india_mughal
+      - other_europe
+      - other_asia
+      - unknown
+
+  projection:
+    values: [linear, nonlinear, mixed]
+
+  system:
+    values:
+      - linear_one_point
+      - linear_two_point
+      - linear_three_point
+      - oblique_parallel
+      - moving_viewpoint
+      - reverse
+      - hierarchical_flat
+      - mixed
+      - unclear
+    art_history_basis:
+      linear_one_point: "Alberti (1435); Japanese uki-e one-point reception (Screech 2012)"
+      linear_two_point: "Standard Renaissance/Baroque architectural perspective"
+      linear_three_point: "Later Western / photographic-style three-point"
+      oblique_parallel: "Chinese jiehua / parallel projection; Persian miniature oblique (Cahill; Welch)"
+      moving_viewpoint: "Chinese landscape san-yuan; Cézanne multi-viewpoint (Sullivan; Rewald)"
+      reverse: "Byzantine / Orthodox reverse perspective (Florensky; Uspensky)"
+      hierarchical_flat: "Medieval hierarchical scale without systematic depth"
+
+  subject:
+    values: [architecture, interior, cityscape, landscape_with_architecture]
+
+  medium:
+    values: [oil, tempera, fresco, woodblock_print, ink_on_silk, ink_on_paper, drawing, manuscript, other]
+
+  period:
+    description: "Century label, e.g. 14c, 18c, 19c"
+
+  qc_status:
+    values: [core, extended, excluded]
+
+label_sources:
+  - metadata_rule
+  - model_vote
+  - geometry
+
+# Merge rules (D3) — corrected 2026-11-17
+# projection/system PRIMARY = metadata_rule + geometry (VLM system vote is QC-only)
+merge:
+  core_requires:
+    - metadata_rule_gives_tradition_and_projection
+    - not_photograph
+    - content_match
+    - has_spatial_structure
+    - tradition_vote_not_conflicting
+    - region_not_unknown
+  sensitivity_subset_core_vlm_agree:
+    - core_plus_at_least_2_of_3_vlm_system_linear_when_meta_linear
+    - note: conservative; drops East Asian linear works VLMs fail to recognize
+  exclude_if:
+    - any_model_says_photograph
+    - at_least_2_models_content_mismatch_or_no_spatial
+    - non_painting_object_keywords
+    - region_or_tradition_unknown_unresolved
+
+# Model vote panel (3 families)
+vote_models:
+  - glm-5.3-flash:cloud      # Zhipu/GLM family
+  - gemma4:31b:cloud         # Google Gemma family
+  - mistral-large-4:cloud    # Mistral family
+
+# Caps
+caps:
+  max_works_per_artist_per_cell: 4
+  max_crops_per_artwork: 3
+  max_pair_appearances_per_work: 4
+
+# Pairing targets (D5)
+pair_targets:
+  total: 240
+  C: 50
+  D: 50
+  A: 25
+  B: 25
+  E: 25
+  F: 25
+  C_china_east_side: 20
+  G: 10   # optional if other tradition exists
+  H: 10
+
+# Cell collection targets (D2) — works in high-confidence pool
+cell_targets:
+  east_asian_linear: 60
+  east_asian_linear_china: 25
+  east_asian_nonlinear: 60
+  western_linear: 60
+  western_nonlinear: 60
+  other_nonlinear: 30

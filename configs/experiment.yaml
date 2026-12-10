@@ -1,0 +1,80 @@
+# ACL 2027 pictorial monoculture experiment
+seed: 42
+image_long_edge: 1536
+canny:
+  threshold1: 50
+  threshold2: 150
+
+target_n_per_cell: 50   # full run target (~200 total)
+smoke_n_per_cell: 5
+
+vp_filter:
+  # Keep only samples consistent with metadata labels (percentiles within labeled pool)
+  linear_min_percentile: 40      # drop linear with very low convergence
+  nonlinear_max_percentile: 60   # drop nonlinear with very high convergence
+  min_segments: 20
+
+decoding:
+  judge_greedy_temperature: 0.0
+  sample_temperature: 0.7
+  n_samples_judge: 5
+  n_samples_describe: 5
+  max_new_tokens_judge: 128
+  max_new_tokens_describe: 256
+
+models:
+  vlm:
+    - name: qwen2.5-vl-3b
+      hf_id: Qwen/Qwen2.5-VL-3B-Instruct
+      role: smoke
+    - name: qwen2.5-vl-7b
+      hf_id: Qwen/Qwen2.5-VL-7B-Instruct
+      role: optional   # try if memory allows after 3B
+    - name: qwen2-vl-2b
+      hf_id: Qwen/Qwen2-VL-2B-Instruct
+      role: legacy_smoke
+    - name: openai-gpt4o
+      provider: openai
+      model: gpt-4o
+      role: api
+  text_llm:
+    - name: qwen2.5-3b-instruct
+      hf_id: Qwen/Qwen2.5-3B-Instruct
+      role: instruct
+    - name: qwen2.5-3b-base
+      hf_id: Qwen/Qwen2.5-3B
+      role: base
+    - name: qwen2.5-7b-instruct
+      hf_id: Qwen/Qwen2.5-7B-Instruct
+      role: optional
+    - name: qwen2.5-7b-base
+      hf_id: Qwen/Qwen2.5-7B
+      role: optional
+  smoke_vlm: qwen2.5-vl-3b
+  smoke_text_instruct: qwen2.5-3b-instruct
+  smoke_text_base: qwen2.5-3b-base
+  framing_judges:
+    - name: qwen2.5-vl-3b
+      hf_id: Qwen/Qwen2.5-VL-3B-Instruct
+    - name: openai-gpt4o
+      provider: openai
+      model: gpt-4o
+
+paths:
+  metadata: data/metadata.csv
+  raw_meta: data/raw_metadata
+  images_original: data/images/original
+  images_original_full: data/images/original_full
+  images_lineart_canny: data/images/lineart_canny
+  images_lineart_model: data/images/lineart_model
+  human_text_index: data/human_texts/index.csv
+  results_raw: results/raw
+  results_tables: results/tables
+  results_figures: results/figures
+
+languages: [en, zh, ja]
+image_versions: [original, lineart_canny]
+
+diversity:
+  embedder: BAAI/bge-m3
+  length_control_tokens: 128
