@@ -160,34 +160,31 @@ a {
 }
 
 .hero-content {
-  max-width: 40rem;
+  max-width: 48rem;
   padding: 1.25rem 0 0;
 }
 
 .paper-title {
-  margin: 0 0 1.4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
+  margin: 0 0 1.35rem;
+  max-width: 28em;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 3.8vw, 2.65rem);
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
   color: #faf6ef;
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.3);
 }
 
-.title-lead {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(2.35rem, 5.4vw, 3.55rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+.hero .btn-ghost {
+  border-color: rgba(247, 244, 238, 0.5);
+  color: #f7f4ee;
 }
 
-.title-rest {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(1.12rem, 2.15vw, 1.42rem);
-  line-height: 1.35;
-  max-width: 28em;
-  color: rgba(250, 246, 239, 0.88);
+.hero .btn-ghost:hover {
+  border-color: #f7f4ee;
+  background: rgba(247, 244, 238, 0.1);
 }
 
 .hero-byline {
