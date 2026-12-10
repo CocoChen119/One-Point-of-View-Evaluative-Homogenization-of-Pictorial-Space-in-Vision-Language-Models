@@ -23,7 +23,8 @@
   const getBibtex = () => (bibtexEl ? bibtexEl.textContent.trim() + "\n" : "");
 
   const markCopied = (btn) => {
-    const prev = btn.textContent;
+    const prev = btn.dataset.label || btn.textContent;
+    btn.dataset.label = prev;
     btn.classList.add("is-copied");
     btn.textContent = "Copied";
     window.setTimeout(() => {
