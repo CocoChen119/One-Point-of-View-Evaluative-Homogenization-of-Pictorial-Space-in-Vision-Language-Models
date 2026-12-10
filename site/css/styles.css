@@ -284,7 +284,7 @@ a {
 .cta-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: stretch;
+  align-items: center;
   gap: 0.65rem;
 }
 
@@ -293,44 +293,55 @@ a {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  min-height: 2.85rem;
-  padding: 0 1.25rem;
+  height: 3rem;
+  min-height: 3rem;
+  padding: 0 1.35rem;
   border: 1px solid transparent;
   border-radius: 0;
+  background: transparent;
   font-family: var(--display);
   font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  text-decoration: none;
+  text-decoration: none !important;
+  text-underline-offset: unset;
   line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
   cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
+  /* letter-spacing adds space after glyphs; nudge so label reads centered */
+  text-indent: 0.1em;
   transition: transform 0.35s var(--ease), background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
 
+a.btn,
 button.btn {
   margin: 0;
-  font: inherit;
+  color: inherit;
+}
+
+button.btn {
   font-family: var(--display);
   font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  line-height: 1;
 }
 
 .btn-sm {
-  min-height: 2.15rem;
-  padding: 0 0.9rem;
+  height: 2.2rem;
+  min-height: 2.2rem;
+  padding: 0 0.95rem;
   font-size: 0.66rem;
 }
 
 .btn-primary {
   background: var(--cinnabar);
   color: #f8f2ea;
-  min-height: 3rem;
-  padding: 0 1.4rem;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.26);
 }
 
@@ -350,11 +361,6 @@ button.btn {
 .btn-ghost:hover {
   border-color: #f7f4ee;
   background: rgba(247, 244, 238, 0.12);
-}
-
-.hero .btn-ghost {
-  min-height: 3rem;
-  padding: 0 1.3rem;
 }
 
 .cta-links {
