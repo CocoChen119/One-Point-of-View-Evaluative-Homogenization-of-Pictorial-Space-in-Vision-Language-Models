@@ -71,7 +71,7 @@ a {
   display: flex;
   flex-direction: column;
   color: #f7f4ee;
-  overflow: clip;
+  overflow: hidden;
   background: #0e0d0c;
 }
 
