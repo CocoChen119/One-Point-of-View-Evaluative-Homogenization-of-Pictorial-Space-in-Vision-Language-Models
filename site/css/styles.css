@@ -112,16 +112,20 @@ a {
   flex: 1;
   display: flex;
   flex-direction: column;
+  justify-content: flex-end;
   width: min(72rem, calc(100% - 2.5rem));
   margin: 0 auto;
-  padding: 1rem 0 1.35rem;
+  padding: 5.5rem 0 1.35rem;
 }
 
 .nav {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  z-index: 30;
   display: flex;
   justify-content: flex-end;
-  margin-bottom: auto;
-  padding-top: 0.15rem;
+  max-width: calc(100% - 2rem);
 }
 
 .nav-panel {
@@ -1071,10 +1075,18 @@ button.btn {
 @media (max-width: 720px) {
   .hero-shell {
     width: min(72rem, calc(100% - 1.75rem));
+    padding-top: 6.5rem;
+  }
+
+  .nav {
+    top: 0.75rem;
+    right: 0.75rem;
+    left: auto;
   }
 
   .nav-panel {
-    width: 100%;
+    max-width: min(100vw - 1.5rem, 22rem);
+    justify-content: flex-end;
   }
 
   .hero-content {
