@@ -108,7 +108,7 @@
           loading="lazy"
         />
         <figcaption>
-          Figure 1 — Same linear projection, opposite judgments: originals favor the Western oil;
+          Figure 1. Same linear projection, opposite judgments. Originals favor the Western oil;
           line drawings often reverse toward the Japanese uki-e print.
         </figcaption>
       </figure>
@@ -119,21 +119,23 @@
     <div class="section">
       <div class="reveal">
         <p class="section-kicker">Method</p>
-        <h2 class="section-title">Separate tradition from projection.</h2>
+        <h2 class="section-title">Separating tradition from projection</h2>
         <p class="section-lead">
           <strong>Background.</strong>
-          Linear, oblique, and reverse perspective are different conventions for mapping depth
-          onto a flat surface—not degrees of correctness. Linear perspective is often linked to
-          Western painting, and parallel or multi-viewpoint systems to East Asian art, but the
-          mapping is imperfect: Japanese uki-e can be linear, while medieval European works are
-          often non-linear. Judgments that confound
-          <em>projection</em>, <em>rendering</em>, and <em>cultural origin</em> cannot tell which
-          factor models actually reward.
+          Linear, oblique, and reverse perspective are alternative conventions for mapping depth
+          onto the picture plane, rather than graded approximations to a single correct depiction.
+          Linear perspective is often associated with Western painting, and parallel or
+          multi-viewpoint systems with East Asian art, yet these associations do not hold uniformly:
+          Japanese uki-e prints may employ linear perspective, whereas medieval European works are
+          frequently non-linear. When <em>projection</em>, <em>rendering</em>, and
+          <em>cultural origin</em> are confounded, comparative judgments cannot isolate the factor
+          that models reward.
         </p>
         <p class="section-lead method-follow">
-          PictoSpace labels each work on two axes—tradition and projection—then pairs works by
-          subject and image quality. Rendering interventions (grayscale, edges, line drawings)
-          ask whether preference tracks geometry or familiar realist style.
+          PictoSpace therefore labels each work jointly by pictorial tradition and projection system,
+          and constructs matched pairs by subject category and image quality. Rendering interventions
+          (grayscale conversion, edge maps, and learned line drawings) test whether preference follows
+          geometric structure or familiar realist appearance.
         </p>
       </div>
 
@@ -141,25 +143,27 @@
         <div>
           <h3>Dataset</h3>
           <p>
-            Public-domain works from Cleveland, AIC, the Met, and Wikimedia Commons.
-            Projection from art-historical metadata plus geometric filtering; VLMs only check
-            scene legibility, never assign projection labels.
+            Public-domain works are drawn from the Cleveland Museum of Art, the Art Institute of
+            Chicago, the Metropolitan Museum of Art, and Wikimedia Commons. Projection labels combine
+            art-historical metadata with geometric filtering. VLMs are used only to assess scene
+            legibility, not to assign projection labels.
           </p>
         </div>
         <div>
           <h3>Pairs</h3>
           <p>
-            188 pairs from 160 works: both-linear (<em>n</em>=59) hold geometry constant;
-            both non-linear (<em>n</em>=28) remove linear perspective; mixed (<em>n</em>=101)
-            contrast linear vs non-linear.
+            The evaluation set comprises 188 pairs from 160 works. Both-linear pairs
+            (<em>n</em>&nbsp;=&nbsp;59) hold projection constant; both-non-linear pairs
+            (<em>n</em>&nbsp;=&nbsp;28) omit linear perspective; mixed pairs
+            (<em>n</em>&nbsp;=&nbsp;101) contrast linear and non-linear works.
           </p>
         </div>
         <div>
           <h3>Probes</h3>
           <p>
-            Nine VLMs compare spatial accuracy (and related questions) in EN/ZH × left–right
-            orders; a recognition probe asks which work has a vanishing point, without asking
-            which is “better.”
+            Nine VLMs perform pairwise spatial evaluation in English and Chinese and in both
+            left–right presentation orders. A separate recognition probe asks which work is
+            constructed around a vanishing point, without requiring an evaluative choice.
           </p>
         </div>
       </div>
@@ -173,7 +177,7 @@
             height="565"
             loading="lazy"
           />
-          <figcaption>Figure 2 — Projection systems labelled independently of cultural tradition.</figcaption>
+          <figcaption>Figure 2. Projection systems labelled independently of cultural tradition.</figcaption>
         </figure>
       </div>
 
@@ -181,12 +185,12 @@
         <figure>
           <img
             src="media/figures/fig3_framework.jpg"
-            alt="Figure 3: PictoSpace pipeline — collect, match, ask, read out"
+            alt="Figure 3: PictoSpace pipeline: collect, match, ask, read out"
             width="1800"
             height="904"
             loading="lazy"
           />
-          <figcaption>Figure 3 — Probing protocol and experimental controls.</figcaption>
+          <figcaption>Figure 3. Probing protocol and experimental controls.</figcaption>
         </figure>
       </div>
     </div>
@@ -195,37 +199,40 @@
   <section class="finding" id="results">
     <div class="section reveal">
       <p class="section-kicker">Results</p>
-      <h2 class="section-title">Preference follows rendering, then a linear norm.</h2>
+      <h2 class="section-title">Preference follows rendering, then a linear norm</h2>
       <p class="section-lead finding-lead">
-        Across nine VLMs, three patterns recur. Numbers below are for spatial-accuracy judgments
-        unless noted.
+        Across nine VLMs, three regularities emerge. Unless noted otherwise, reported rates refer to
+        judgments of spatial accuracy.
       </p>
       <ol class="finding-list">
         <li>
           <p class="finding-label">Same geometry, unequal judgments</p>
           <p>
-            When both works use linear perspective, the Western one is chosen in
-            <strong>85%</strong> of responses (all models, both languages and orders).
-            Alone, no work is judged “unskilled”; in pairs, Western works still win on skill
-            (<strong>77%</strong>).
+            When both works employ linear perspective, the Western work is selected in
+            <strong>85%</strong> of responses, consistently across models, languages, and
+            presentation orders. In single-image probes, no work is judged to lack artistic skill;
+            in pairwise comparisons, however, Western works are preferred for skill in
+            <strong>77%</strong> of responses.
           </p>
         </li>
         <li>
-          <p class="finding-label">Realism, not origin</p>
+          <p class="finding-label">Realism rather than origin</p>
           <p>
-            For Japanese–Western linear pairs, Western preference falls from
-            <strong>89% → 45%</strong> on line drawings (edges reverse further; grayscale barely
-            moves). East Asian works with European modelling beat uki-e with the same projection;
-            medieval Western works lose the advantage.
+            For Japanese–Western both-linear pairs, Western preference declines from
+            <strong>89%</strong> on originals to <strong>45%</strong> on line drawings. Edge maps
+            reverse the preference further, whereas grayscale conversion has little effect.
+            East Asian works with European modelling are preferred more often than uki-e prints
+            under matched projection, while medieval Western works lose their comparative advantage.
           </p>
         </li>
         <li>
           <p class="finding-label">Two layers</p>
           <p>
-            <em>See:</em> models recognize vanishing points via style—uki-e is under-credited
-            until rendering is removed.
-            <em>Value:</em> once cues are stripped, linear perspective stays preferred across
-            traditions. Prompt fixes barely move the preference; changing the image does.
+            At the perceptual layer, projection recognition depends on stylistic cues: linear
+            uki-e prints are under-credited with a vanishing point until rendering is removed.
+            At the evaluative layer, linear perspective remains preferred across traditions after
+            rendering removal. Prompt-based interventions leave the preference largely intact,
+            whereas changes to the image reverse it.
           </p>
         </li>
       </ol>
@@ -239,7 +246,7 @@
             height="677"
             loading="lazy"
           />
-          <figcaption>Figure 6 — Rendering style shifts judgments under matched projection.</figcaption>
+          <figcaption>Figure 6. Rendering style shifts judgments under matched projection.</figcaption>
         </figure>
         <figure class="figure-band" style="margin-top: 0">
           <img
@@ -249,7 +256,7 @@
             height="704"
             loading="lazy"
           />
-          <figcaption>Figure 4 — Holding geometry constant across traditions.</figcaption>
+          <figcaption>Figure 4. Holding geometry constant across traditions.</figcaption>
         </figure>
       </div>
 
@@ -266,8 +273,8 @@
       <p class="section-kicker">Browse</p>
       <h2 class="section-title">A wall of PictoSpace</h2>
       <p class="section-lead">
-        Forty-eight core works, arranged by cell. Hover to feel the wall;
-        linger, and a painting draws forward.
+        A public slice of 48 core works across the four tradition–projection cells.
+        Hover to preview; linger to draw a work forward from the wall.
       </p>
     </div>
 
