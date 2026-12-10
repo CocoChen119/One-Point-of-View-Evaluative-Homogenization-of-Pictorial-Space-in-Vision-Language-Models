@@ -72,19 +72,23 @@
     <div class="section">
       <div class="reveal">
         <p class="section-kicker">Abstract</p>
-        <h2 class="section-title">A controlled study of spatial evaluation.</h2>
         <p class="abstract-text">
           Cultural homogenization in AI concerns not only what models generate, but also the standards
-          by which they evaluate cultural expressions. We present a controlled study of this problem
-          in pictorial space, where traditions have developed distinct conventions for representing depth.
-          We introduce <strong>PictoSpace</strong>, a dataset that labels artworks by projection independently
-          of cultural tradition (308 works), enabling matched pairs, rendering interventions, and geometric
-          controls that disentangle projection, rendering, and cultural origin. Across nine open-weight and
-          proprietary VLMs, Western works are judged more spatially accurate in <strong>85%</strong> of responses
-          even when both use linear perspective. Removing rendering reverses the preference for Japanese
-          linear prints (<strong>89% → 45%</strong>). We identify two layers—perceptual recognition through
-          stylistic cues, and an evaluative standard that treats linear perspective as the norm—and term
-          the overall phenomenon <em>evaluative homogenization</em>.
+          by which they evaluate cultural expressions. We present, to our knowledge, the first controlled
+          study of this problem in pictorial space, where traditions have developed distinct conventions
+          for representing depth. We introduce <strong>PictoSpace</strong>, the first dataset to label
+          artworks by projection independently of cultural tradition (308 works), which allows matched pairs,
+          rendering interventions and geometric controls to disentangle projection, rendering and cultural
+          origin. Across nine open-weight and proprietary vision–language models (VLMs), Western works are
+          judged more spatially accurate in <strong>85%</strong> of responses even when both use linear
+          perspective. The preference follows rendering rather than geometry: removing rendering reverses
+          it for Japanese linear prints (<strong>89% → 45%</strong>), and East Asian works painted in a
+          European realist manner are preferred far more often than uki-e with the same projection.
+          Two layers underlie this. At the perceptual layer, models recognize projection through stylistic
+          cues; at the evaluative layer, they treat linear perspective as the standard of accuracy, even
+          after rendering is removed and recognition no longer differs by tradition. Prompt-based
+          interventions leave the preference intact. This reveals <em>evaluative homogenization</em>:
+          plural pictorial traditions are judged against a single realist norm.
         </p>
       </div>
     </div>
