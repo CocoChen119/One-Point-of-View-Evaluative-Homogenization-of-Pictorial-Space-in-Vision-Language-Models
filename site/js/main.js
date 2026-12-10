@@ -19,8 +19,10 @@
     nodes.forEach((n) => n.classList.add("is-in"));
   }
 
+  const bibtexEl = () => document.getElementById("bibtex");
+
   const getBibtex = () => {
-    const el = document.getElementById("bibtex");
+    const el = bibtexEl();
     return el ? el.textContent.replace(/\u00a0/g, " ").trim() + "\n" : "";
   };
 
@@ -32,38 +34,45 @@
     window.setTimeout(() => {
       btn.classList.remove("is-copied");
       btn.textContent = btn.dataset.label || prev;
-    }, 1600);
+    }, 1800);
   };
 
-  // Keep this synchronous so it still runs inside the user-gesture window.
+  const selectBibtex = () => {
+    const el = bibtexEl();
+    if (!el) return false;
+    const selection = window.getSelection();
+    if (!selection) return false;
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    return true;
+  };
+
+  // Must stay synchronous inside the click handler.
   const copySync = (text) => {
+    if (selectBibtex()) {
+      try {
+        if (document.execCommand("copy")) return true;
+      } catch (_) {}
+    }
+
     const ta = document.createElement("textarea");
     ta.value = text;
     ta.setAttribute("readonly", "");
     ta.style.cssText =
       "position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:none;outline:none;box-shadow:none;background:transparent;opacity:0;";
     document.body.appendChild(ta);
-
-    const selection = document.getSelection();
-    const previous =
-      selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
-
     ta.focus();
     ta.select();
     ta.setSelectionRange(0, ta.value.length);
-
     let ok = false;
     try {
       ok = document.execCommand("copy");
     } catch {
       ok = false;
     }
-
     document.body.removeChild(ta);
-    if (selection) {
-      selection.removeAllRanges();
-      if (previous) selection.addRange(previous);
-    }
     return ok;
   };
 
@@ -83,11 +92,15 @@
       navigator.clipboard
         .writeText(text)
         .then(() => flash(btn, "Copied", true))
-        .catch(() => flash(btn, "Failed", false));
+        .catch(() => {
+          selectBibtex();
+          flash(btn, "Press ⌘C", false);
+        });
       return;
     }
 
-    flash(btn, "Failed", false);
+    selectBibtex();
+    flash(btn, "Press ⌘C", false);
   };
 
   document.querySelectorAll("[data-copy-cite]").forEach((btn) => {
