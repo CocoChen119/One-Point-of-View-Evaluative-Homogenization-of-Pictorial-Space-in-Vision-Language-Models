@@ -75,8 +75,8 @@ a {
   justify-content: space-between;
   align-items: center;
   padding: 1.15rem 1.5rem;
-  color: #f4f1ea;
-  mix-blend-mode: difference;
+  color: #f7f2ea;
+  background: linear-gradient(180deg, rgba(8, 7, 6, 0.72) 0%, rgba(8, 7, 6, 0.28) 65%, transparent 100%);
 }
 
 .nav a {
@@ -86,15 +86,19 @@ a {
   font-size: 0.78rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  color: #f7f2ea;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
 }
 
 .nav-links {
   display: flex;
-  gap: 1.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1.15rem 1.4rem;
 }
 
 .nav-links a {
-  opacity: 0.82;
+  opacity: 0.9;
 }
 
 .nav-links a:hover {
@@ -137,8 +141,9 @@ a {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(10, 9, 8, 0.22) 0%, rgba(10, 9, 8, 0.05) 28%, rgba(10, 9, 8, 0.45) 58%, rgba(10, 9, 8, 0.88) 100%),
-    radial-gradient(ellipse 80% 55% at 40% 100%, rgba(168, 51, 40, 0.18), transparent 62%);
+    linear-gradient(180deg, rgba(8, 7, 6, 0.62) 0%, rgba(8, 7, 6, 0.18) 22%, rgba(8, 7, 6, 0.35) 52%, rgba(8, 7, 6, 0.9) 100%),
+    radial-gradient(ellipse 70% 45% at 78% 0%, rgba(8, 7, 6, 0.45), transparent 55%),
+    radial-gradient(ellipse 80% 55% at 40% 100%, rgba(168, 51, 40, 0.16), transparent 62%);
   z-index: 1;
 }
 
@@ -515,9 +520,10 @@ a {
   white-space: pre;
 }
 
-/* paper figures */
+/* paper figures — keep academic scale, not full-bleed posters */
 .figure-band {
   margin-top: 2.25rem;
+  max-width: 52rem;
 }
 
 .figure-band figure {
@@ -526,23 +532,32 @@ a {
 
 .figure-band img {
   width: 100%;
+  max-width: 52rem;
   height: auto;
   display: block;
 }
 
 .figure-band.bleed {
-  max-width: none;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  width: 100vw;
-  padding: 0 clamp(0.75rem, 3vw, 2rem);
+  max-width: 52rem;
+  margin-left: 0;
+  margin-right: 0;
+  width: auto;
+  padding: 0;
 }
 
 .figure-band figcaption {
-  margin-top: 0.85rem;
+  margin-top: 0.75rem;
   font-size: 0.82rem;
   color: var(--ink-3);
-  max-width: 48rem;
+  max-width: 42rem;
+}
+
+.figure-stack .figure-band {
+  max-width: none;
+}
+
+.figure-stack .figure-band img {
+  max-width: 100%;
 }
 
 .finding .figure-band img {
