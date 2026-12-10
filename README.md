@@ -2,9 +2,7 @@
 
 **Evaluative Homogenization of Pictorial Space in Vision–Language Models**
 
-[Paper (arXiv:2612.15029)](https://arxiv.org/abs/2612.15029) ·
-[Website](https://cocochen119.github.io/One-Point-of-View-Evaluative-Homogenization-of-Pictorial-Space-in-Vision-Language-Models/) ·
-Qianpu Chen & Derya Soydaner · LIACS, Leiden University
+[Paper (arXiv:2612.15029)](https://arxiv.org/abs/2612.15029) · Qianpu Chen & Derya Soydaner · LIACS, Leiden University
 
 This repository releases the **PictoSpace** dataset (QC-cleaned works), paired evaluation set, project website, paper figures, and supporting code.
 
@@ -39,16 +37,6 @@ configs/             # label rules & taxonomy
 | Other · non-linear (+ mixed EA) | 18 (+ 3 mixed) |
 
 Excluded items (photographs, sculpture, ceramics, mirrors, seed-label mismatches, etc.) are **not** included.
-
-## Website
-
-Live (GitHub Pages): https://cocochen119.github.io/One-Point-of-View-Evaluative-Homogenization-of-Pictorial-Space-in-Vision-Language-Models/
-
-Source is `site/`; pushes to `main` that touch `site/` deploy automatically via Actions.
-
-```bash
-cd site && python3 -m http.server 8765
-```
 
 ## Citation
 
