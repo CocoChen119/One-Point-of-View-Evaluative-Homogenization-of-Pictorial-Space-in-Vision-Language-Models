@@ -22,6 +22,8 @@
         <a href="#results">Results</a>
         <a href="#browse">Browse</a>
         <a href="https://arxiv.org/abs/2612.15029" target="_blank" rel="noopener noreferrer">Paper</a>
+        <a href="https://github.com/CocoChen119/One-Point-of-View-Evaluative-Homogenization-of-Pictorial-Space-in-Vision-Language-Models" target="_blank" rel="noopener noreferrer">Code</a>
+        <a href="https://github.com/CocoChen119/One-Point-of-View-Evaluative-Homogenization-of-Pictorial-Space-in-Vision-Language-Models/tree/main/data" target="_blank" rel="noopener noreferrer">Dataset</a>
       </div>
     </nav>
 
@@ -43,7 +45,8 @@
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://arxiv.org/abs/2612.15029" target="_blank" rel="noopener noreferrer">Read the paper</a>
-        <a class="btn btn-ghost" href="#browse">Browse works</a>
+        <a class="btn btn-ghost" href="https://github.com/CocoChen119/One-Point-of-View-Evaluative-Homogenization-of-Pictorial-Space-in-Vision-Language-Models" target="_blank" rel="noopener noreferrer">Code</a>
+        <a class="btn btn-ghost" href="https://github.com/CocoChen119/One-Point-of-View-Evaluative-Homogenization-of-Pictorial-Space-in-Vision-Language-Models/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">Download dataset</a>
       </div>
       <p class="hero-credit">Background: <em>The Ideal City</em> (circle of Piero della Francesca).</p>
     </div>
@@ -245,7 +248,8 @@
 
       <div class="cta-row" style="margin-top: 2rem">
         <a class="btn btn-primary" href="https://arxiv.org/abs/2612.15029" target="_blank" rel="noopener noreferrer">Full paper on arXiv</a>
-        <a class="btn btn-ghost" href="#cite">Citation</a>
+        <a class="btn btn-ghost" href="https://github.com/CocoChen119/One-Point-of-View-Evaluative-Homogenization-of-Pictorial-Space-in-Vision-Language-Models" target="_blank" rel="noopener noreferrer">Code</a>
+        <a class="btn btn-ghost" href="https://github.com/CocoChen119/One-Point-of-View-Evaluative-Homogenization-of-Pictorial-Space-in-Vision-Language-Models/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">Download dataset</a>
       </div>
     </div>
   </section>
@@ -253,10 +257,10 @@
   <section class="browse" id="browse" aria-label="Dataset browser">
     <div class="browse-head section reveal">
       <p class="section-kicker">Browse</p>
-      <h2 class="section-title">A slice of PictoSpace</h2>
+      <h2 class="section-title">A wall of PictoSpace</h2>
       <p class="section-lead">
-        Forty-eight core works across the four tradition × projection cells.
-        Choose a cell, then move through the wall—keyboard arrows or the strip below.
+        Forty-eight core works, arranged by cell. Hover to feel the wall;
+        linger, and a painting draws forward.
       </p>
     </div>
 
@@ -269,29 +273,20 @@
         <button type="button" class="cell-btn" data-cell="western|nonlinear" role="tab" aria-selected="false"><span>West</span> non-linear</button>
       </div>
 
-      <div class="browse-viewport">
-        <button type="button" class="browse-nav prev" data-dir="-1" aria-label="Previous work">‹</button>
-        <div class="browse-frame">
-          <div class="browse-image-wrap">
-            <img class="browse-image is-shown" data-layer="a" alt="" />
-            <img class="browse-image" data-layer="b" alt="" />
-          </div>
-          <aside class="browse-label" aria-live="polite">
-            <p class="browse-index"><span data-field="index">1</span> / <span data-field="total">48</span></p>
-            <p class="browse-cell" data-field="cell">East · linear</p>
-            <h3 class="browse-title" data-field="title">—</h3>
-            <p class="browse-artist" data-field="artist">—</p>
-            <p class="browse-meta"><span data-field="date"></span><span data-field="region"></span></p>
-            <p class="browse-subject" data-field="subject"></p>
-          </aside>
-        </div>
-        <button type="button" class="browse-nav next" data-dir="1" aria-label="Next work">›</button>
+      <div class="wall-scene">
+        <div class="wall" data-wall aria-label="Artwork wall"></div>
+        <aside class="wall-plaque" data-plaque aria-live="polite" hidden>
+          <p class="browse-cell" data-field="cell"></p>
+          <h3 class="browse-title" data-field="title"></h3>
+          <p class="browse-artist" data-field="artist"></p>
+          <p class="browse-meta"><span data-field="date"></span> <span data-field="region"></span></p>
+        </aside>
       </div>
-
-      <div class="browse-strip-wrap">
-        <div class="browse-strip" data-strip tabindex="0" aria-label="Works in current cell"></div>
+      <p class="browse-hint">Hover · linger to pull forward · click to pin · Esc clears</p>
+      <div class="cta-row browse-links">
+        <a class="btn btn-ghost" href="https://github.com/CocoChen119/One-Point-of-View-Evaluative-Homogenization-of-Pictorial-Space-in-Vision-Language-Models" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+        <a class="btn btn-ghost" href="https://github.com/CocoChen119/One-Point-of-View-Evaluative-Homogenization-of-Pictorial-Space-in-Vision-Language-Models/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">Download dataset</a>
       </div>
-      <p class="browse-hint">← → to step · click a thumbnail · Esc resets to all cells</p>
     </div>
   </section>
 
@@ -312,13 +307,24 @@
         Dataset freeze 2026-11-29. Artworks are public-domain works from the Art Institute of Chicago,
         Cleveland Museum of Art, the Metropolitan Museum of Art, and Wikimedia Commons.
         Figures on this page are from the paper.
+        Code and cleaned labels (300 works) are on
+        <a href="https://github.com/CocoChen119/One-Point-of-View-Evaluative-Homogenization-of-Pictorial-Space-in-Vision-Language-Models" target="_blank" rel="noopener noreferrer">GitHub</a>.
       </p>
+      <div class="cta-row" style="margin-top: 1.25rem">
+        <a class="btn btn-primary" href="https://github.com/CocoChen119/One-Point-of-View-Evaluative-Homogenization-of-Pictorial-Space-in-Vision-Language-Models" target="_blank" rel="noopener noreferrer">Code</a>
+        <a class="btn btn-ghost" href="https://github.com/CocoChen119/One-Point-of-View-Evaluative-Homogenization-of-Pictorial-Space-in-Vision-Language-Models/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">Download dataset</a>
+      </div>
     </div>
   </section>
 
   <footer class="footer">
     <span>PictoSpace · LIACS, Leiden University</span>
-    <span><a href="https://arxiv.org/abs/2612.15029" target="_blank" rel="noopener noreferrer">arXiv:2612.15029</a> · <a href="#top">Top</a></span>
+    <span>
+      <a href="https://arxiv.org/abs/2612.15029" target="_blank" rel="noopener noreferrer">arXiv</a> ·
+      <a href="https://github.com/CocoChen119/One-Point-of-View-Evaluative-Homogenization-of-Pictorial-Space-in-Vision-Language-Models" target="_blank" rel="noopener noreferrer">Code</a> ·
+      <a href="https://github.com/CocoChen119/One-Point-of-View-Evaluative-Homogenization-of-Pictorial-Space-in-Vision-Language-Models/tree/main/data" target="_blank" rel="noopener noreferrer">Dataset</a> ·
+      <a href="#top">Top</a>
+    </span>
   </footer>
 
   <script src="js/main.js"></script>
